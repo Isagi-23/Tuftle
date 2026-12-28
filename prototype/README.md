@@ -42,6 +42,8 @@ GEMINI_API_KEY=your key
 
 **Privacy with Gemini:** on Google's free tier, what you send is used to improve its products. On the paid tier it is not.
 
+**Is it working?** The line at the bottom of the menu shows the model, whether it uses your plan or an API key, and any problem. Click it for the AI model card on Connections, which says how to fix a problem. **Check now** there makes one tiny real call, inside the spending limits. A key counts as "not tested yet" until a call has worked since Tuftle started. After changing `models.json` or `.env`, restart Tuftle.
+
 For web search, add `BRAVE_API_KEY`; without it, the agent can open pages but not search.
 
 ```bash
@@ -62,7 +64,7 @@ The character is Tuftle, whose mood shows the real state of the work. Choose lig
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 100 fast cases in about 25 to 50 seconds. No key, no cost |
+| `npm test` | Runs the 105 fast cases in about 25 to 50 seconds. No key, no cost |
 | `npm run test:noop` | Runs them with an agent that does nothing. Every case must fail |
 | `npm run test:breaks` | Breaks one feature at a time in a copy and checks that the right case notices |
 | `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |
@@ -117,6 +119,7 @@ Results are saved in `evals/reports/`; the summary is [REPORT.md](evals/REPORT.m
 | `suggest.ts` | Suggesting memories from what you typed, after a conversation goes quiet |
 | `models.ts` | Providers, prices and spending limits |
 | `plan.ts` | Uses your own Claude plan through Claude Code |
+| `connection.ts` | Which model is in use and whether it works, for the page |
 | `web.ts` | Opens web pages safely |
 | `server.ts` | The page's API and login |
 | `schedule.ts`, `skills.ts`, `files.ts`, `workspace.ts` | As named |

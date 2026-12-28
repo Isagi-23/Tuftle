@@ -1,5 +1,6 @@
 import path from "node:path";
 import { config } from "./config.ts";
+import { shutdown as stopChecking } from "./connection.ts";
 import { one } from "./db.ts";
 import { startMail } from "./devmail.ts";
 import { recover, shutdown } from "./loop.ts";
@@ -27,6 +28,7 @@ for (const s of ["SIGINT", "SIGTERM"] as const)
     if (ending) return;
     ending = true;
     clearInterval(timer);
+    stopChecking();
     server.close();
     server.closeAllConnections();
     await Promise.all([shutdown(), stopSuggesting()]);

@@ -187,6 +187,8 @@ export async function callPlan(
           stop = new ModelError(
             "Claude Code is using an API key, not your plan, so this was stopped before it could cost money. Run `claude` and sign in with your Claude account.",
             false,
+            undefined,
+            "signin",
           );
         else if (own.length || e.mcp_servers?.length)
           stop = new ModelError(
@@ -199,11 +201,18 @@ export async function callPlan(
             ? ` It resets at ${new Date(i.resetsAt * 1000).toLocaleString()}.`
             : "";
         if (i.status === "rejected")
-          stop = new ModelError(`Your Claude plan's limit is used up.${until}`, false);
+          stop = new ModelError(
+            `Your Claude plan's limit is used up.${until}`,
+            false,
+            undefined,
+            "limit",
+          );
         else if (i.overageEnabled)
           stop = new ModelError(
             "You are close to your Claude plan's limit and extra usage is on, so this was stopped before it could cost money. Turn extra usage off in your Claude settings, or wait for the reset.",
             false,
+            undefined,
+            "limit",
           );
       } else if (e.type === "assistant" && !e.error) time.output("reply");
       else if (e.type === "result") result = e;
@@ -223,8 +232,16 @@ export async function callPlan(
           ? "Claude Code is not installed, or `claude` is not on the PATH"
           : String(failed.message),
         false,
+        undefined,
+        failed.code === "ENOENT" ? "missing" : "other",
       );
-    if (!result) throw new ModelError(`Claude Code ended without a reply. ${err}`.trim(), true);
+    if (!result)
+      throw new ModelError(
+        `Claude Code ended without a reply. ${err}`.trim(),
+        true,
+        undefined,
+        "other",
+      );
     if (result.is_error || result.subtype !== "success") {
       const http = result.api_error_status as number | null,
         said = String(result.result ?? result.errors?.join("; ") ?? result.subtype).slice(0, 300);
@@ -239,14 +256,23 @@ export async function callPlan(
         throw new ModelError(
           `Claude Code is not signed in. Run \`claude\` in a terminal and sign in. (${said})`,
           false,
+          undefined,
+          "signin",
         );
       if (http === 429 || (/limit/i.test(said) && !http))
-        throw new ModelError(`Your Claude plan's limit was reached. (${said})`, false);
+        throw new ModelError(
+          `Your Claude plan's limit was reached. (${said})`,
+          false,
+          undefined,
+          "limit",
+        );
       const use = used(result),
         long = !http && (/output token maximum/.test(said) || use.output >= r.maxOutput);
       const e = new ModelError(
         long ? `The reply was longer than the limit of ${r.maxOutput} tokens` : said,
         !long && (!http || http >= 500),
+        undefined,
+        long ? undefined : http === 404 ? "model" : http && http >= 500 ? "unreachable" : "other",
       );
       e.tooLong = long;
       e.partial = !http;

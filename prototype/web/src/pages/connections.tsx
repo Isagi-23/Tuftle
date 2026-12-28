@@ -1,9 +1,18 @@
-// Connecting and disconnecting Gmail.
+// The AI model in use, and connecting and disconnecting Gmail.
 import { useEffect, useState } from "react";
 import { api, type Row, usePoll } from "../api.ts";
 import { Title, plain, useAct } from "../parts.tsx";
+import { ModelCard } from "./model.tsx";
 
-export function Connections({ ws }: { ws: string }) {
+export function Connections({
+  ws,
+  model,
+  reloadModel,
+}: {
+  ws: string;
+  model: Row | undefined;
+  reloadModel: () => void;
+}) {
   const [g, reload] = usePoll<Row>(`${ws}/gmail`),
     { act, error } = useAct(),
     [f, setF] = useState({ clientId: "", clientSecret: "" }),
@@ -29,9 +38,10 @@ export function Connections({ ws }: { ws: string }) {
   }, [on]);
   return (
     <>
-      <Title sub="Accounts Tuftle may read. You sign in on the other site; Tuftle never sees your password.">
+      <Title sub="The AI model Tuftle uses, and accounts it may read. You sign in on the other site; Tuftle never sees your password.">
         Connections
       </Title>
+      <ModelCard ws={ws} m={model} reload={reloadModel} />
       {error}
       {said && <p role="status">{said}</p>}
       {g && (

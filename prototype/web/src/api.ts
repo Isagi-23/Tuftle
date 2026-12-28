@@ -208,6 +208,113 @@ export const skillsWaiting = (list: Row[]) => {
       : "",
   };
 };
+/** "claude-sonnet-5-6" as people say it: "Sonnet 5.6". */
+export const modelName = (id: string) =>
+  id
+    .replace(/^claude-/, "")
+    .replace(/(\d)-(?=\d)/g, "$1.")
+    .replace(/^gpt-/, "GPT-")
+    .split(/-(?=[a-z\d])/)
+    .map((w) => w.slice(0, 1).toUpperCase() + w.slice(1))
+    .join(" ");
+/** The line in the menu. It says no more than the server knows. */
+export function modelLine(m: Row): string {
+  if (m.how === "demo") return "Scripted demo, no real model";
+  if (m.state === "problem")
+    return (
+      {
+        signin: "Claude is not signed in",
+        missing: "Claude Code not found",
+        nokey: `No ${m.provider} key`,
+        key: `${m.provider} key refused`,
+        limit: m.how === "plan" ? "Claude plan limit reached" : `${m.provider} limit reached`,
+        model: `${modelName(m.model)} not available`,
+        unreachable: `${m.provider} did not answer`,
+        setup: "The AI model is not set up",
+      }[m.problem as string] ?? "The last model call failed"
+    );
+  const by = m.how === "plan" ? "Claude plan" : m.how === "key" ? "API key" : "this computer";
+  return `${modelName(m.model)} · ${by}${m.state === "untested" ? ", not tested yet" : ""}`;
+}
+/** What the card says about it, and a command to run when one helps. */
+export function modelNews(m: Row): { says: string; run?: string } {
+  if (m.how === "demo") return { says: "Replies are scripted. Nothing is sent to an AI company." };
+  if (m.state === "problem")
+    switch (m.problem) {
+      case "signin":
+        return {
+          says: "Your Claude Code sign-in has ended, or it uses an API key instead of your plan. Run this in a terminal and sign in with the account that has your plan. Tuftle does not need a restart.",
+          run: "claude auth login",
+        };
+      case "setup":
+        return {
+          says: `models.json does not fully describe the profile "${m.profile}". Its name must be in the list below, and its model needs a price. Correct it, then restart Tuftle.`,
+        };
+      case "missing":
+        return {
+          says: "Your Claude plan is used through Claude Code, but Tuftle cannot find it on this computer. Install it, then restart Tuftle from a terminal where the claude command works.",
+        };
+      case "nokey":
+        return {
+          says: `Add a line that starts with ${m.keyName}= to the .env file in the app's folder, with your key after it. Then restart Tuftle.`,
+        };
+      case "key":
+        return {
+          says: `${m.provider} refused the key at the last call. Check ${m.keyName} in the .env file in the app's folder, then restart Tuftle.`,
+        };
+      case "limit":
+        return {
+          says:
+            m.how === "plan"
+              ? "Your plan's allowance was used up, or close to it, at the last call. Wait for it to reset, then check again."
+              : `${m.provider} said a limit was reached at the last call: too many requests, or no credit left. Wait a little, or look at your account there.`,
+        };
+      case "model":
+        return {
+          says: `${m.provider} does not offer ${m.model} to this account. Choose another model in models.json, then restart Tuftle.`,
+        };
+      case "unreachable":
+        return {
+          says: `${m.provider} could not be reached, or was too busy, at the last call. This often passes by itself.`,
+        };
+      default:
+        return { says: "The reason is in the conversation where it happened. Check again here." };
+    }
+  if (m.how === "plan")
+    return {
+      says:
+        m.state === "untested"
+          ? "Tuftle uses your Claude plan through Claude Code. No call has shown yet that it works."
+          : "Tuftle uses your Claude plan through Claude Code, and you are signed in. No API key is used.",
+    };
+  if (m.how === "key")
+    return {
+      says:
+        m.state === "untested"
+          ? `A key for ${m.provider} is added, but no call has been made since Tuftle started. It could still be wrong or out of credit.`
+          : `Your ${m.provider} API key works. ${m.provider} charges your account for each call.`,
+    };
+  return { says: "This model runs on this computer." };
+}
+/** Every provider in models.json, and whether it is ready to switch to. */
+export const modelWays = (m: Row) =>
+  (m.providers as Row[]).map((p) => ({
+    profile: p.profile as string,
+    name: p.name as string,
+    model: modelName(p.model),
+    status: [
+      p.used && "in use",
+      p.how === "plan"
+        ? "uses your Claude Code sign-in, no key"
+        : p.how === "key"
+          ? p.key
+            ? "key added"
+            : `not set up, needs ${p.keyName}`
+          : "no key needed",
+    ]
+      .filter(Boolean)
+      .join(", "),
+  }));
 /** Where a memory came from. "external" means only that the chat had read email or outside content, not that the fact came from there. */
 export function memoryFrom(m: Row): string {
   if (m.quote) return "suggested";

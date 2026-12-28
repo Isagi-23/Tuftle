@@ -34,14 +34,19 @@ export type ModelRequest = {
 };
 export type Usage = { input: number; cacheRead: number; cacheWrite: number; output: number };
 export type ModelReply = { parts: Part[]; raw?: Msg["raw"]; usage: Usage; modelRef: string };
+/** Why the provider could not be used, as far as we can tell. */
+export type Problem =
+  "signin" | "missing" | "nokey" | "key" | "limit" | "model" | "unreachable" | "setup" | "other";
 export class ModelError extends Error {
   retryable: boolean;
+  problem?: Problem;
   retryAfterMs?: number;
   partial = false; // partial: the reply had started, so it may be billed
   usage?: Usage;
   tooLong = false; // usage: what a failed call is known to have used. tooLong: asking again would end the same way
-  constructor(m: string, retryable: boolean, retryAfterMs?: number) {
+  constructor(m: string, retryable: boolean, retryAfterMs?: number, problem?: Problem) {
     super(m);
+    this.problem = problem;
     this.retryable = retryable;
     this.retryAfterMs = retryAfterMs;
   }
@@ -70,6 +75,7 @@ const file = JSON.parse(
   fs.readFileSync(process.env.PA_MODELS_FILE ?? path.join(config.root, "models.json"), "utf8"),
 ) as ModelsFile;
 export const activeProfile = process.env.PA_PROFILE ?? file.profile;
+export const profiles = file.profiles;
 
 export function pick(role: Role, profile = activeProfile): Entry & { ref: string; price: Price } {
   const e = file.profiles[profile]?.[role];
@@ -205,6 +211,15 @@ function timer(model: string) {
 }
 const toolName = (n: string) => n.replace(/[^a-zA-Z0-9_-]/g, "_");
 
+/** What a provider's refusal means. Google answers 400 to a bad key, and Anthropic 400 when credit has run out. */
+function problemOf(http: number | undefined, said: string): Problem | undefined {
+  if (http === 401 || http === 403 || /api[ _-]?key/i.test(said)) return "key";
+  if (http === 402 || http === 429 || /credit balance|quota/i.test(said)) return "limit";
+  if (http === 404) return "model";
+  if (http === undefined || http >= 500) return "unreachable";
+  return undefined; // about this one request, not about the connection
+}
+
 async function callSdk(r: ModelRequest, e: ReturnType<typeof pick>): Promise<ModelReply> {
   const key =
     e.provider === "anthropic"
@@ -214,7 +229,8 @@ async function callSdk(r: ModelRequest, e: ReturnType<typeof pick>): Promise<Mod
         : e.provider === "google"
           ? process.env.GEMINI_API_KEY
           : "local";
-  if (!key) throw new ModelError(`No API key for ${e.provider}. Add it to .env`, false);
+  if (!key)
+    throw new ModelError(`No API key for ${e.provider}. Add it to .env`, false, undefined, "nokey");
   const baseURL = file.baseUrls?.[e.provider],
     time = timer(e.ref);
   const model =
@@ -278,6 +294,7 @@ async function callSdk(r: ModelRequest, e: ReturnType<typeof pick>): Promise<Mod
       failure?.message ?? "The model's reply was cut off",
       c === undefined || c === 429 || c >= 500,
       ra ? ra * 1000 : undefined,
+      problemOf(c, String(failure?.message ?? "")),
     );
     e.partial = c === undefined && (!!text || parts.length > 0);
     time.mark("end", {
@@ -316,13 +333,23 @@ async function callSdk(r: ModelRequest, e: ReturnType<typeof pick>): Promise<Mod
   };
 }
 
+/** How the last call to each model went, since the start. Only the page's status uses it. */
+export const outcomes = new Map<string, { at: number; problem?: Problem }>();
 /** One attempt. Retries belong to the caller, so every attempt is budgeted. */
-export function callModel(r: ModelRequest, profile?: string): Promise<ModelReply> {
+export async function callModel(r: ModelRequest, profile?: string): Promise<ModelReply> {
   const e = pick(r.role, profile);
   if (e.provider === "fake") return callFake(r, e.ref);
-  return e.provider === "claude-plan"
-    ? callPlan(r, e.model, e.ref, timer(e.ref), file.baseUrls?.["claude-plan"])
-    : callSdk(r, e);
+  try {
+    const reply = await (e.provider === "claude-plan"
+      ? callPlan(r, e.model, e.ref, timer(e.ref), file.baseUrls?.["claude-plan"])
+      : callSdk(r, e));
+    outcomes.set(e.ref, { at: Date.now() });
+    return reply;
+  } catch (x) {
+    if (x instanceof ModelError && x.problem && !r.signal.aborted)
+      outcomes.set(e.ref, { at: Date.now(), problem: x.problem });
+    throw x;
+  }
 }
 
 // ---- money, in whole nano-dollars (1 USD = 1e9) ----

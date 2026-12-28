@@ -10,6 +10,7 @@ import { Connections } from "./pages/connections.tsx";
 import { Files } from "./pages/files.tsx";
 import { Home } from "./pages/home.tsx";
 import { Memory } from "./pages/memory.tsx";
+import { ModelLine } from "./pages/model.tsx";
 import { Schedules } from "./pages/schedules.tsx";
 import { Skills } from "./pages/skills.tsx";
 import { Spaces } from "./pages/workspaces.tsx";
@@ -39,6 +40,7 @@ export function App() {
     [waiting] = usePoll<Row[]>(ws ? `${ws}/approvals` : null),
     [mem] = usePoll<Row>(ws ? `${ws}/memory-settings` : null),
     [recipes] = usePoll<Row[]>(ws ? `${ws}/skills` : null),
+    [model, reloadModel] = usePoll<Row>(ws ? `${ws}/model` : null, 4000),
     newSkills = skillsWaiting(recipes ?? []),
     n = waiting?.filter((a) => a.status === "pending").length ?? 0,
     open = (s: string) => {
@@ -142,6 +144,14 @@ export function App() {
             </button>
           ))}
         </div>
+        <ModelLine
+          m={model}
+          go={() => {
+            setTab("Connections");
+            setManaging(false);
+            setSaid("");
+          }}
+        />
       </nav>
       <main key={managing ? "spaces" : ws + tab} className={home ? "home" : ""}>
         {said && (
@@ -192,7 +202,7 @@ export function App() {
         ) : tab === "Files" ? (
           <Files ws={ws} />
         ) : tab === "Connections" ? (
-          <Connections ws={ws} />
+          <Connections ws={ws} model={model} reloadModel={reloadModel} />
         ) : (
           <LookPage />
         )}

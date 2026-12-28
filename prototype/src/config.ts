@@ -32,6 +32,8 @@ export const config = {
   },
   image: fs.readFileSync(path.join(root, "sandbox-image.txt"), "utf8").trim(),
   tickMs: num("PA_TICK_MS", 30_000),
+  /** How long a good answer about the Claude sign-in is trusted before asking again. */
+  signInMs: num("PA_SIGNIN_MS", 5 * 60_000),
   mailUrl: env.PA_MAIL_URL ?? "", // empty: start the built-in fake mail server
   /** Mail stays on this computer, so Tuftle says it is practice. Tests ask for these words when they check them: other cases, and live tests, must not hint that nothing is real. */
   practiceMail: env.PA_TEST === "1" ? env.PA_PRACTICE_MAIL === "1" : !env.PA_MAIL_URL,

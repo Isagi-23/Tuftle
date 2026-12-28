@@ -10,6 +10,7 @@ import { readAny, shared } from "./files.ts";
 import * as loop from "./loop.ts";
 import * as memory from "./memory.ts";
 import * as suggest from "./suggest.ts";
+import * as connection from "./connection.ts";
 import * as gmail from "./gmail.ts";
 import * as removal from "./remove.ts";
 import { sandbox } from "./sandbox.ts";
@@ -377,6 +378,20 @@ const routes: Record<string, (c: Ctx) => unknown> = {
         .changes,
     );
     return {};
+  },
+  "GET :ws/model": async () => {
+    await connection.ready();
+    return connection.status();
+  },
+  "POST :ws/model/:id": async ({ ws, id }) => {
+    if (id !== "check") throw new Http(404, "Not found");
+    const { how } = connection.status();
+    if (how === "none") throw new Http(409, "Correct models.json first, then restart Tuftle");
+    if (how === "demo")
+      throw new Http(409, "The scripted demo uses no real model, so there is nothing to check");
+    const limit = await connection.check(ws);
+    if (limit) throw new Http(409, "Your daily spending limit is reached, so nothing was checked");
+    return connection.status();
   },
   "GET :ws/gmail": ({ ws }) => gmail.status(ws),
   "POST :ws/gmail/:id": async ({ ws, id, body }) => {
