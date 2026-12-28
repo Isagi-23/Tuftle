@@ -9,7 +9,7 @@ import * as memory from "./memory.ts";
 import { sandbox } from "./sandbox.ts";
 import * as skills from "./skills.ts";
 import { canonical, sha } from "./util.ts";
-import { BlockedAddress, fetchPage, pageText, siteOf } from "./web.ts";
+import { BlockedAddress, fetchPage, pageText, siteOf, visitor } from "./web.ts";
 import type { RunRow, SessionRow, ToolStep } from "./rows.ts";
 export type Ctx = {
   session: SessionRow;
@@ -276,7 +276,11 @@ add({
     `Sends this address to ${new URL(a.url).host}. Anything written in the address is revealed to that site.${a.save_to ? ` The page is saved as ${a.save_to}; a previous version of a shared file is kept.` : ""}`,
   async run(a, { session: s, signal }) {
     const h = siteOf(new URL(a.url).hostname);
-    exec("INSERT INTO site_fetch VALUES (?,?,1) ON CONFLICT DO UPDATE SET n = n + 1", s.id, h);
+    exec(
+      "INSERT INTO site_fetch VALUES (?,?,1) ON CONFLICT DO UPDATE SET n = n + 1",
+      visitor(s),
+      h,
+    );
     try {
       const p = await fetchPage(a.url, signal),
         t = pageText(p);

@@ -353,7 +353,7 @@ export async function read(
   const b = body(m),
     from = header(m, "from"),
     subject = header(m, "subject");
-  if (isSecurityMail({ from, subject, text: b.every })) {
+  if (isSecurityMail({ from, subject, text: b.every, files: b.files })) {
     exec("DELETE FROM mail_seen WHERE id = ?", id);
     tellUser(s, run, 1);
     return { text: hiddenLine(1), ok: true };

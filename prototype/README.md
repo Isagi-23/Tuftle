@@ -64,7 +64,7 @@ The character is Tuftle, whose mood shows the real state of the work. Choose lig
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 105 fast cases in about 25 to 50 seconds. No key, no cost |
+| `npm test` | Runs the 114 fast cases in about 25 to 50 seconds. No key, no cost |
 | `npm run test:noop` | Runs them with an agent that does nothing. Every case must fail |
 | `npm run test:breaks` | Breaks one feature at a time in a copy and checks that the right case notices |
 | `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |
@@ -156,7 +156,7 @@ After 30 quiet minutes, or when you start another conversation, a small model re
 - **Sign-in:** on Google's own page, with a client ID and secret from your own "Personal" Google project. The app asks for one permission, `gmail.readonly`, and refuses anything more
 - **Token:** in the Mac's Keychain. Never in the database, the sandbox or a prompt. A program running as you could still read it
 - **Reading:** search (10 results) and open one email (20 per conversation). No attachments, Spam or Trash. Only the lead can read email, never specialists or scheduled jobs
-- **Hidden:** codes, resets, sign-in links and new-device alerts, found by words in `src/mailfilter.ts`. Mostly English; it will miss some and hide a few harmless ones
+- **Hidden:** codes, resets, sign-in links and new-device alerts, found by words in `src/mailfilter.ts`, also in the sender's name and file names. Mostly English; it will miss some and hide a few harmless ones
 - **After reading email:** every web search asks first, and so does every address you did not type. The warning follows files made in that conversation
 - **After reading a page or an outside file:** opening email asks first
 - **Disconnect:** cancels the access at Google and deletes the token. Then you can delete the saved email text, but not the agent's own replies, files or notes about it

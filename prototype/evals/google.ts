@@ -25,7 +25,7 @@ export function matcher(q: string): (l: Letter) => boolean {
     ) ?? [];
   let i = 0;
   type M = (l: Letter) => boolean;
-  const strip = (x: string) => x.replace(/<[^>]*>/g, " "),
+  const strip = (x: string) => x.replace(/<[^<>]*>/g, " "),
     DAY = 86_400_000;
   const has = (text: string, w: string) => {
       const e = w

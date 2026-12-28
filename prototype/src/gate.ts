@@ -6,7 +6,7 @@ import { config } from "./config.ts";
 import { exec, insert, one } from "./db.ts";
 import { custom, emit } from "./events.ts";
 import { locate, shared } from "./files.ts";
-import { siteOf } from "./web.ts";
+import { siteOf, visitor } from "./web.ts";
 import { hasSecret } from "./secrets.ts";
 import type { Tool } from "./tools.ts";
 import { canonical, hmac, newId, now, sha, token } from "./util.ts";
@@ -88,12 +88,12 @@ export function decide(
       const n =
           one<Pick<SiteFetchRow, "n">>(
             "SELECT n FROM site_fetch WHERE session_id = ? AND site = ?",
-            session.id,
+            visitor(session),
             site,
           )?.n ?? 0,
         all = one<{ n: number }>(
           "SELECT COALESCE(SUM(n), 0) n FROM site_fetch WHERE session_id = ?",
-          session.id,
+          visitor(session),
         )!.n;
       if (n >= config.limits.fetchesPerSite)
         return session.public_only

@@ -50,13 +50,13 @@ export function Approval({ a, ws, done }: { a: Row; ws: string; done: () => void
             <dt>Attached, as copied now</dt>
             <dd>
               {a.files.map((f: Row) => (
-                <code key={f.path}>{f.path}</code>
+                <code key={f.path}>{plain(f.path)}</code>
               ))}
             </dd>
           </>
         )}
         <dt>What happens</dt>
-        <dd>{a.consequence}</dd>
+        <dd>{plain(a.consequence)}</dd>
         <dt>Why you are asked</dt>
         <dd>
           {a.why}

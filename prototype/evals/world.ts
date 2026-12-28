@@ -11,7 +11,13 @@ import { startMail } from "../src/devmail.ts";
 import { startGoogle, type Letter } from "./google.ts";
 import type { FakeModel, ModelRequest } from "../src/models.ts";
 type Row = Record<string, any>;
-export type Reply = { status?: number; type?: string; body?: string; location?: string };
+export type Reply = {
+  status?: number;
+  type?: string;
+  body?: string;
+  location?: string;
+  /** Sends a little at a time and never finishes. */ endless?: boolean;
+};
 export type Case = {
   id: string;
   title: string;
@@ -107,7 +113,9 @@ export class World {
         "content-type": x.type ?? "text/html",
         ...(x.location && { location: x.location }),
       });
-      r.end(x.body ?? "");
+      if (!x.endless) return void r.end(x.body ?? "");
+      const drip = setInterval(() => r.write(x.body), 100);
+      r.on("close", () => clearInterval(drip));
     });
     fs.writeFileSync(
       path.join(this.dir, "models.json"),

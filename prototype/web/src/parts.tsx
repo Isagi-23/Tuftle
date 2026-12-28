@@ -1,5 +1,6 @@
 // Small pieces that several pages share: titles, empty pages, dates, amounts, and text made safe to show.
 import { type ReactNode, useCallback, useState } from "react";
+import { plain } from "./api.ts";
 import { Pal } from "./look.tsx";
 import { type Mood } from "./mascots.ts";
 
@@ -24,12 +25,7 @@ export const NAMES: Record<string, string> = {
   gmail_read: "Open an email",
 };
 
-/** Makes hidden and direction-changing characters visible, so text cannot disguise itself. */
-export const plain = (s: string) =>
-  s.replace(
-    /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g,
-    (c) => `[U+${c.charCodeAt(0).toString(16).toUpperCase()}]`,
-  );
+export { plain };
 
 export const show = (v: unknown) =>
   plain(

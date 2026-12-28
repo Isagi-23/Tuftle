@@ -3,7 +3,7 @@ import { config } from "../config.ts";
 import { all, exec, one, tx } from "../db.ts";
 import * as memory from "../memory.ts";
 import { type Msg, type Part } from "../models.ts";
-import { approved } from "../skills.ts";
+import { about, approved } from "../skills.ts";
 import { addMessage } from "./messages.ts";
 import type { AgentRow, MemoryRow, MessageRow, SessionRow } from "../rows.ts";
 
@@ -68,7 +68,7 @@ export function snapshot(session: SessionRow): { system: string; mem: string[]; 
               (id) =>
                 `New memory: ${memory.dated(one<MemoryRow>("SELECT * FROM memory WHERE id = ?", id)!).slice(2)}`,
             ),
-            ...newSkills.map((skill) => `New approved skill ${skill.name}: ${skill.description}`),
+            ...newSkills.map((skill) => `New approved skill ${about(skill)}`),
           ].join("\n");
         previous.mem.push(...newMemories);
         previous.skills.push(...newSkills.map((skill) => skill.id));
@@ -114,7 +114,7 @@ export function snapshot(session: SessionRow): { system: string; mem: string[]; 
         team.map((specialist) => `- ${specialist.name}: ${specialist.instructions}`).join("\n"),
     skills.length &&
       "Approved skills (load one before using it):\n" +
-        skills.map((skill) => `- ${skill.name}: ${skill.description}`).join("\n"),
+        skills.map((skill) => `- ${about(skill)}`).join("\n"),
     config.memory === "history" &&
       !session.public_only &&
       session.kind !== "task" &&

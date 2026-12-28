@@ -1,6 +1,6 @@
 // Finds emails that would let someone into an account: codes, resets, sign-in links and new-device alerts. The model never sees them.
 // Words only, mostly English. It will miss some, and hide a few harmless ones; both are safer than guessing silently.
-export type Letter = { from: string; subject: string; text: string };
+export type Letter = { from: string; subject: string; text: string; files?: string[] };
 const tidy = (s: string) =>
   s
     .normalize("NFKC")
@@ -39,8 +39,9 @@ const NEAR = [
     String.raw`\b(?:confirm|verify|sign in|log in|signing in|logging in|authenticate)\b[^.\n]{0,60}\b(?:code|pin)\b[\s\S]{0,40}${CODE}`,
   ),
 ];
-const LINK =
-  /https?:\/\/[^\s"'<>)]*(?:reset[-_]?pass|password[-_/]?reset|forgot|magic[-_]?link|verify[-_]?(?:email|account|login)|one[-_]?time|passwordless|[?&](?:otp|reset_token|login_token|magic)=)/i;
+const ADDRESS = /https?:\/\/[^\s"'<>)]+/gi,
+  LINK =
+    /(?:reset[-_]?pass|password[-_/]?reset|forgot|magic[-_]?link|verify[-_]?(?:email|account|login)|one[-_]?time|passwordless|[?&](?:otp|reset_token|login_token|magic)=)/i;
 // In a long newsletter these are ordinary footer text. In a short email they are the point of it.
 const SHORT = [
   /\b(?:click|tap|press|use|follow|open)\b[^.\n]{0,80}\b(?:sign|log) ?in\b/i,
@@ -51,11 +52,11 @@ const SHORT = [
 export function isSecurityMail(l: Letter): boolean {
   const subject = tidy(l.subject),
     text = tidy(l.text),
+    names = tidy([l.from, ...(l.files ?? [])].join("\n")),
     all = `${subject}\n${text}`;
   return (
-    ANYWHERE.some((r) => r.test(all)) ||
-    NEAR.some((r) => r.test(all)) ||
-    LINK.test(all) ||
+    [...ANYWHERE, ...NEAR].some((r) => r.test(all) || r.test(names)) ||
+    (all.match(ADDRESS) ?? []).some((address) => LINK.test(address)) ||
     SHORT.slice(0, 2).some((r) => r.test(subject)) ||
     (text.length < 1500 && SHORT.some((r) => r.test(all)))
   );

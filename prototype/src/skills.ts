@@ -65,6 +65,11 @@ export function decideSkill(ws: string, id: string, ok: boolean): boolean {
   }
   return true;
 }
+/** What every conversation is told about a skill. Words from outside stay out until it is loaded, because loading adds the warning. */
+export const about = (s: SkillRow) =>
+  s.untrusted
+    ? `${s.name}: (written after reading outside content; load it to see what it does)`
+    : `${s.name}: ${s.description}`;
 export const approved = (ws: string) =>
   all<SkillRow>(
     "SELECT * FROM skill WHERE workspace_id = ? AND status = 'approved' ORDER BY name LIMIT 20",

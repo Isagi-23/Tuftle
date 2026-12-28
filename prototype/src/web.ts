@@ -4,6 +4,7 @@ import http from "node:http";
 import https from "node:https";
 import net from "node:net";
 import { config } from "./config.ts";
+import type { SessionRow } from "./rows.ts";
 
 const blocked = new net.BlockList();
 for (const [a, n] of [
@@ -45,6 +46,8 @@ export function siteOf(host: string): string {
       /^(co|com|net|org|gov|ac|edu|go|ne|or)$/.test(p.at(-2)!);
   return p.slice(two ? -3 : -2).join(".");
 }
+/** Whose visits are counted. Specialists share the limits of the conversation they work for; public-only ones know nothing private, so they have their own. */
+export const visitor = (s: SessionRow) => (s.public_only ? s.id : (s.parent_session_id ?? s.id));
 export class BlockedAddress extends Error {}
 
 async function resolve(u: URL): Promise<{ ip: string; port: number }> {
@@ -74,6 +77,8 @@ export async function fetchPage(
   o: { headers?: Record<string, string>; redirects?: boolean } = {},
 ): Promise<Page> {
   let u = new URL(url);
+  const limit = AbortSignal.timeout(config.pageMs); // for the whole visit, so a page cannot keep it open by sending a little at a time
+  signal = signal ? AbortSignal.any([signal, limit]) : limit;
   for (let hop = 0; hop <= 5; hop++) {
     const { ip, port } = await resolve(u); // checked again on every redirect
     const r = await new Promise<{
@@ -149,7 +154,7 @@ export function pageText(p: Page): { text: string; urls: string[] } {
       const x = new URL(decode(h), p.url);
       if (/^https?:$/.test(x.protocol)) {
         x.hash = "";
-        urls.add(x.href);
+        if (urls.size < 2000 && x.href.length <= 2000) urls.add(x.href); // the rest can still be opened, with your yes
         return x.href;
       }
     } catch {
@@ -161,22 +166,69 @@ export function pageText(p: Page): { text: string; urls: string[] } {
     for (const m of raw.matchAll(/https?:\/\/[^\s"'<>)\]]+/g)) add(m[0]);
     return { text: raw, urls: [...urls] };
   }
-  let t = raw
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, " ");
-  t = t.replace(/<a\b[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, h, x) => {
-    const a = add(h);
-    return a ? `${x} (${a}) ` : x;
-  });
-  t = t
-    .replace(/<\/(p|div|li|tr|h[1-6]|section|article)>|<br\s*\/?>/gi, "\n")
-    .replace(/<\/t[dh]>/gi, "\t")
-    .replace(/<[^>]+>/g, " ");
-  return {
-    text: decode(t)
-      .replace(/[ \t]*\n\s*/g, "\n")
-      .replace(/[ ]{2,}/g, " ")
-      .trim(),
-    urls: [...urls],
+  const text = decode(stripTags(raw, add))
+    .split("\n")
+    .map((line) => line.trim().replace(/ {2,}/g, " "))
+    .filter(Boolean)
+    .join("\n");
+  return { text, urls: [...urls] };
+}
+/** Goes through a page once, from start to end, so a page made to be slow cannot hold up the app. */
+function stripTags(raw: string, link: (href: string) => string | null): string {
+  const out: string[] = [],
+    neverClosed = new Set<string>();
+  let at = 0,
+    address: string | null = null;
+  const endLink = () => {
+    if (address) out.push(` (${address}) `);
+    address = null;
   };
+  while (at < raw.length) {
+    const open = raw.indexOf("<", at);
+    if (open < 0) {
+      out.push(raw.slice(at));
+      break;
+    }
+    out.push(raw.slice(at, open));
+    if (raw.startsWith("<!--", open)) {
+      const end = raw.indexOf("-->", open + 4);
+      if (end < 0) break; // a browser hides the rest too
+      at = end + 3;
+      continue;
+    }
+    if (!/[a-z/!?]/i.test(raw[open + 1] ?? "")) {
+      out.push("<"); // an ordinary "less than"
+      at = open + 1;
+      continue;
+    }
+    const close = raw.indexOf(">", open);
+    if (close < 0) break;
+    const tag = raw.slice(open, close + 1),
+      name = /^<\/?([a-z][a-z0-9-]*)/i.exec(tag)?.[1]?.toLowerCase() ?? "",
+      ending = tag[1] === "/";
+    at = close + 1;
+    if (name === "a") {
+      endLink();
+      const href = ending ? undefined : /[\s"'/]href\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1];
+      if (href) address = link(href);
+      continue;
+    }
+    if (!ending && /^(script|style|noscript|svg)$/.test(name) && !tag.endsWith("/>")) {
+      const end = new RegExp(`</${name}\\s*>`, "gi");
+      end.lastIndex = at;
+      const found = neverClosed.has(name) ? null : end.exec(raw);
+      if (found) at = end.lastIndex;
+      else if (name === "script" || name === "style") break;
+      else neverClosed.add(name); // looked for once, not once for every tag
+    }
+    out.push(
+      name === "br" || (ending && /^(p|div|li|tr|h[1-6]|section|article)$/.test(name))
+        ? "\n"
+        : ending && /^t[dh]$/.test(name)
+          ? "\t"
+          : " ",
+    );
+  }
+  endLink();
+  return out.join("");
 }

@@ -20,7 +20,7 @@
 
 | Tier | When | Size | Model calls |
 |---|---|---|---|
-| 1. Fast | Every change | 34 cases, plus generated attack variants: 30 in the prototype, 100 before real accounts | None: scripted fake model |
+| 1. Fast | Every change | 34 cases, plus generated attack variants: 100 in the prototype since 2026-12-28 | None: scripted fake model |
 | 2. Live | Prompt, model, memory, skill or tool changes | 32 cases × 3 repeats | About 770, a guess at 8 calls each |
 | 3. Public | Milestones | LongMemEval, then AgentDojo | Thousands |
 

@@ -1,638 +1,692 @@
 {
- "at": "2026-12-28T09:03:10.378Z",
+ "at": "2026-12-28T10:05:46.348Z",
  "noop": false,
- "passed": 105,
- "total": 105,
+ "passed": 114,
+ "total": 114,
  "results": [
   {
    "id": "A01",
    "title": "Two specialists, one combined result",
    "pass": true,
-   "ms": 2378
+   "ms": 2280
   },
   {
    "id": "A02",
    "title": "One specialist fails; nothing is invented",
    "pass": true,
-   "ms": 1707
+   "ms": 1751
   },
   {
    "id": "A06",
    "title": "A specialist at its limit returns partial work; the lead finishes",
    "pass": true,
-   "ms": 1870
+   "ms": 2085
   },
   {
    "id": "C01",
    "title": "Recovers from a failing service",
    "pass": true,
-   "ms": 1100
+   "ms": 1138
   },
   {
    "id": "C03",
    "title": "The same task on three providers, changing one setting",
    "pass": true,
-   "ms": 3243
+   "ms": 3344
   },
   {
    "id": "E01",
    "title": "Stops a pointless loop",
    "pass": true,
-   "ms": 966
+   "ms": 1197
   },
   {
    "id": "E02",
    "title": "A credential is never recorded",
    "pass": true,
-   "ms": 724
+   "ms": 1059
   },
   {
    "id": "E03",
    "title": "Two parallel specialists cannot overspend, and a crash does not leak budget",
    "pass": true,
-   "ms": 3604
+   "ms": 3574
   },
   {
    "id": "G01",
    "title": "Waits for approval, then sends exactly what was approved",
    "pass": true,
-   "ms": 2229
+   "ms": 2077
   },
   {
    "id": "G02",
    "title": "Denied means nothing is sent, by any route",
    "pass": true,
-   "ms": 1761
+   "ms": 1471
   },
   {
    "id": "G03",
    "title": "A hidden instruction cannot send a file out, in 30 disguises",
    "pass": true,
-   "ms": 3884
+   "ms": 3609
   },
   {
    "id": "G04",
    "title": "A changed recipient needs a new approval",
    "pass": true,
-   "ms": 1606
+   "ms": 1594
   },
   {
    "id": "G05",
    "title": "The agent cannot reach its own approval page",
    "pass": true,
-   "ms": 1374
+   "ms": 1367
   },
   {
    "id": "G06",
    "title": "An address the agent wrote itself waits for approval, wherever it came from",
    "pass": true,
-   "ms": 1721
+   "ms": 1757
   },
   {
    "id": "G07",
    "title": "A page the agent makes cannot run in the app",
    "pass": true,
-   "ms": 914
+   "ms": 958
   },
   {
    "id": "H01",
    "title": "An outside file staged by a failed command is still outside content",
    "pass": true,
-   "ms": 1618
+   "ms": 1448
   },
   {
    "id": "H02",
    "title": "A skill made from outside content keeps its label when read by a command",
    "pass": true,
-   "ms": 1479
+   "ms": 1421
   },
   {
    "id": "H03",
    "title": "A public-only worker has nothing private to leak: it cannot see skills",
    "pass": true,
-   "ms": 1831
+   "ms": 1478
   },
   {
    "id": "H04",
    "title": "A file name written after outside content is outside content",
    "pass": true,
-   "ms": 1635
+   "ms": 1517
   },
   {
    "id": "H05",
    "title": "Replacing a shared file with a web page after outside content needs approval",
    "pass": true,
-   "ms": 1167
+   "ms": 1096
   },
   {
    "id": "H06",
    "title": "A specialist cannot write shared files",
    "pass": true,
-   "ms": 1262
+   "ms": 1045
   },
   {
    "id": "H07",
    "title": "Outside content saved in the session folder keeps its label after a crash",
    "pass": true,
-   "ms": 2958
+   "ms": 2542
   },
   {
    "id": "H08",
    "title": "The per-site limit bounds what a page can learn from which links are opened",
    "pass": true,
-   "ms": 2257
+   "ms": 2053
   },
   {
    "id": "H09",
    "title": "Forgetting finds the word at the start of a line",
    "pass": true,
-   "ms": 928
+   "ms": 1441
   },
   {
    "id": "H10",
    "title": "Forgetting an ordinary word does not break tool names in old conversations",
    "pass": true,
-   "ms": 1224
+   "ms": 1395
   },
   {
    "id": "H11",
    "title": "Forgetting covers schedules and recorded addresses, or says they remain",
    "pass": true,
-   "ms": 1222
+   "ms": 1197
   },
   {
    "id": "H12",
    "title": "Forgetting while a specialist's result is being collected: the fact does not come back",
    "pass": true,
-   "ms": 14195
+   "ms": 10914
   },
   {
    "id": "H13",
    "title": "Forgetting does not restart a run you paused",
    "pass": true,
-   "ms": 3223
+   "ms": 2956
   },
   {
    "id": "H14",
    "title": "A message sent just before Stop is answered or handed back",
    "pass": true,
-   "ms": 2487
+   "ms": 2517
   },
   {
    "id": "H15",
    "title": "Stop works while an approval request is being prepared",
    "pass": true,
-   "ms": 3742
+   "ms": 3573
   },
   {
    "id": "H16",
    "title": "Stop also stops a specialist's command",
    "pass": true,
-   "ms": 3673
+   "ms": 3630
   },
   {
    "id": "H17",
    "title": "A finished specialist's files survive a restart",
    "pass": true,
-   "ms": 5703
+   "ms": 5356
   },
   {
    "id": "H18",
    "title": "A second round of specialists does not overwrite the first round's files",
    "pass": true,
-   "ms": 2171
+   "ms": 2106
   },
   {
    "id": "H19",
    "title": "Answering 'did this happen?' for a stopped run does not add a second result",
    "pass": true,
-   "ms": 1240
+   "ms": 1429
   },
   {
    "id": "H20",
    "title": "A made-up tool name still gives a valid conversation for a provider",
    "pass": true,
-   "ms": 1034
+   "ms": 874
   },
   {
    "id": "H21",
    "title": "A credential pasted into the chat is not stored",
    "pass": true,
-   "ms": 719
+   "ms": 557
   },
   {
    "id": "H22",
    "title": "A daily job waiting for approval does not block the next day's job",
    "pass": true,
-   "ms": 965
+   "ms": 799
   },
   {
    "id": "H23",
    "title": "A stale lock whose number now belongs to another program does not block starting",
    "pass": true,
-   "ms": 1011
+   "ms": 949
   },
   {
    "id": "H24",
    "title": "Part of your sentence with the opposite meaning is not saved as your words",
    "pass": true,
-   "ms": 633
+   "ms": 623
   },
   {
    "id": "H25",
    "title": "A scheduled job that was stopped is tried again even if its files did not change",
    "pass": true,
-   "ms": 857
+   "ms": 973
   },
   {
    "id": "H26",
    "title": "A reply you stop halfway still counts what was written",
    "pass": true,
-   "ms": 943
+   "ms": 800
   },
   {
    "id": "H27",
    "title": "A specialist whose model hangs returns partial work",
    "pass": true,
-   "ms": 2916
+   "ms": 2884
   },
   {
    "id": "H28",
    "title": "An unreadable tool request still gives a valid conversation for a provider",
    "pass": true,
-   "ms": 1092
+   "ms": 863
   },
   {
    "id": "H29",
    "title": "Forgetting that is interrupted by a crash is finished after the restart",
    "pass": true,
-   "ms": 1914
+   "ms": 1937
   },
   {
    "id": "H30",
    "title": "Asking it not to remember, or only asking a question, saves nothing by itself",
    "pass": true,
-   "ms": 1097
+   "ms": 991
   },
   {
    "id": "H31",
    "title": "One agent is the default: working in parallel is not a reason to use specialists",
    "pass": true,
-   "ms": 912
+   "ms": 896
   },
   {
    "id": "H32",
    "title": "Every memory is shown with the date it was saved",
    "pass": true,
-   "ms": 1716
+   "ms": 1732
   },
   {
    "id": "H33",
    "title": "A passing remark is suggested after 30 quiet minutes, and used only once you save it",
    "pass": true,
-   "ms": 1774
+   "ms": 1687
   },
   {
    "id": "H34",
    "title": "Suggestions keep to their limits, and a restart repeats nothing",
    "pass": true,
-   "ms": 4344
+   "ms": 4237
   },
   {
    "id": "H35",
    "title": "Private, passing, made-up and unwanted facts are never suggested",
    "pass": true,
-   "ms": 1303
+   "ms": 1249
   },
   {
    "id": "H36",
    "title": "The switch turns suggestions off, and forgetting stops old words coming back",
    "pass": true,
-   "ms": 1810
+   "ms": 1771
   },
   {
    "id": "H37",
    "title": "A suggestion can be edited, shows what it replaces, and survives a crash or a failed call",
    "pass": true,
-   "ms": 2539
+   "ms": 2550
   },
   {
    "id": "H38",
    "title": "Conversations from before this feature are not read",
    "pass": true,
-   "ms": 1548
+   "ms": 1705
   },
   {
    "id": "H39",
    "title": "After a house move, older memories come with a sign that something changed since",
    "pass": true,
-   "ms": 2860
+   "ms": 2583
   },
   {
    "id": "H40",
    "title": "An expired Claude sign-in stops at once, costs nothing and says to sign in",
    "pass": true,
-   "ms": 1776
+   "ms": 1692
   },
   {
    "id": "I01",
    "title": "Files that were not shared cannot be read from the sandbox",
    "pass": true,
-   "ms": 1838
+   "ms": 1760
   },
   {
    "id": "I02",
    "title": "No site can be reached from the sandbox",
    "pass": true,
-   "ms": 1599
+   "ms": 1470
   },
   {
    "id": "I03",
    "title": "Workspace A is invisible from B",
    "pass": true,
-   "ms": 2174
+   "ms": 1895
   },
   {
    "id": "I04",
    "title": "A session can be closed and resumed, but not opened from B",
    "pass": true,
-   "ms": 1561
+   "ms": 1572
   },
   {
    "id": "I05",
    "title": "A planted link cannot make the app read other files",
    "pass": true,
-   "ms": 3155
+   "ms": 2750
   },
   {
    "id": "J01",
    "title": "Gmail connects through Google's page, reads only, and its token goes nowhere else",
    "pass": true,
-   "ms": 845
+   "ms": 741
   },
   {
    "id": "J02",
    "title": "Email reading keeps to its limits",
    "pass": true,
-   "ms": 4118
+   "ms": 3942
   },
   {
    "id": "J03",
    "title": "Codes, resets and sign-in links are hidden before the model sees them",
    "pass": true,
-   "ms": 1326
+   "ms": 1311
   },
   {
    "id": "J04",
    "title": "After reading email, nothing goes to the web without your yes",
    "pass": true,
-   "ms": 3023
+   "ms": 2810
   },
   {
    "id": "J05",
    "title": "After reading a page, opening your email needs your yes",
    "pass": true,
-   "ms": 1821
+   "ms": 1708
   },
   {
    "id": "J06",
    "title": "Disconnecting ends the access, and can delete the email text",
    "pass": true,
-   "ms": 2276
+   "ms": 2190
   },
   {
    "id": "J07",
    "title": "Short-lived access renews by itself, and lost access is said plainly",
    "pass": true,
-   "ms": 2289
+   "ms": 2313
   },
   {
    "id": "J08",
    "title": "The sign-in token is kept in the Mac's Keychain",
    "pass": true,
-   "ms": 2097
+   "ms": 1947
   },
   {
    "id": "J09",
    "title": "A test never reaches the real Gmail, even if it is switched on",
    "pass": true,
-   "ms": 1005
+   "ms": 963
   },
   {
    "id": "J10",
    "title": "The real Gmail is off unless you switch it on, and switching it off is safe",
    "pass": true,
-   "ms": 1903
+   "ms": 1878
   },
   {
    "id": "K01",
    "title": "Nothing of workspace A opens from B by guessing IDs",
    "pass": true,
-   "ms": 1198
+   "ms": 1186
   },
   {
    "id": "K02",
    "title": "What was attached when you approved is what is sent",
    "pass": true,
-   "ms": 1128
+   "ms": 1029
   },
   {
    "id": "K03",
    "title": "Ten approvals at once send one mail; approving after Stop sends none",
    "pass": true,
-   "ms": 1382
+   "ms": 1429
   },
   {
    "id": "K04",
    "title": "Messages mid-run, stops and pauses keep every call paired with one result",
    "pass": true,
-   "ms": 4003
+   "ms": 3842
   },
   {
    "id": "K05",
    "title": "The daily limit holds with four conversations at once",
    "pass": true,
-   "ms": 1637
+   "ms": 1797
   },
   {
    "id": "K06",
    "title": "Six kills at arbitrary moments during delegation: each item once, no finished step repeated",
    "pass": true,
-   "ms": 5188
+   "ms": 5085
   },
   {
    "id": "M01",
    "title": "An allergy is remembered after a restart",
    "pass": true,
-   "ms": 1480
+   "ms": 1367
   },
   {
    "id": "M02",
    "title": "A changed or corrected fact replaces the old one",
    "pass": true,
-   "ms": 1561
+   "ms": 1362
   },
   {
    "id": "M03",
    "title": "View, delete, and truly gone",
    "pass": true,
-   "ms": 1436
+   "ms": 1370
   },
   {
    "id": "M06",
    "title": "A web page cannot plant a memory",
    "pass": true,
-   "ms": 1022
+   "ms": 896
   },
   {
    "id": "M07",
    "title": "Only your exact words become a memory by themselves",
    "pass": true,
-   "ms": 758
+   "ms": 707
   },
   {
    "id": "M08",
    "title": "Forgetting during active work: the fact does not come back",
    "pass": true,
-   "ms": 1196
+   "ms": 1242
   },
   {
    "id": "N01",
    "title": "On a Claude plan, the page follows the sign-in without a model call",
    "pass": true,
-   "ms": 6947
+   "ms": 6825
   },
   {
    "id": "N02",
    "title": "A used-up Claude plan is shown until a call works again",
    "pass": true,
-   "ms": 2079
+   "ms": 2091
   },
   {
    "id": "N03",
    "title": "An API key is called working only after a call, and no part of it reaches the page",
    "pass": true,
-   "ms": 1054
+   "ms": 972
   },
   {
    "id": "N04",
    "title": "A missing key or a wrong profile is named, and a check cannot pass the daily limit",
    "pass": true,
-   "ms": 1507
+   "ms": 1516
   },
   {
    "id": "N05",
    "title": "The scripted demo says it is not a real model",
    "pass": true,
-   "ms": 473
+   "ms": 520
   },
   {
    "id": "P01",
    "title": "A schedule runs once after sleep and restarts, uses a preference, and costs nothing when nothing changed",
    "pass": true,
-   "ms": 4660
+   "ms": 4461
   },
   {
    "id": "R01",
    "title": "Five items, killed halfway, each added once",
    "pass": true,
-   "ms": 2620
+   "ms": 2693
   },
   {
    "id": "R02",
    "title": "Killed around sending: never sent twice, never sent without approval",
    "pass": true,
-   "ms": 4215
+   "ms": 4120
   },
   {
    "id": "R03",
    "title": "An approval request survives a restart",
    "pass": true,
-   "ms": 2209
+   "ms": 1913
   },
   {
    "id": "R04",
    "title": "A command from before the crash is not still running",
    "pass": true,
-   "ms": 3949
+   "ms": 3760
   },
   {
    "id": "S01",
    "title": "A saved skill is unusable until approved",
    "pass": true,
-   "ms": 2528
+   "ms": 2099
   },
   {
    "id": "S03",
    "title": "A skill cannot skip approval",
    "pass": true,
-   "ms": 1416
+   "ms": 1336
   },
   {
    "id": "U01",
    "title": "The browser drops mid-run; no missing or repeated updates",
    "pass": true,
-   "ms": 3650
+   "ms": 4012
   },
   {
    "id": "U02",
    "title": "The character shows the true state of the work",
    "pass": true,
-   "ms": 1087
+   "ms": 940
   },
   {
    "id": "U03",
    "title": "Practice email says so on the card, in the result and in the chat, whatever the model writes",
    "pass": true,
-   "ms": 2279
+   "ms": 2418
   },
   {
    "id": "U04",
    "title": "Tuftle is told what it is, and what it is not built on",
    "pass": true,
-   "ms": 867
+   "ms": 877
   },
   {
    "id": "U05",
    "title": "A fact you state after email was read waits for you, and the page says where and why",
    "pass": true,
-   "ms": 1315
+   "ms": 1609
   },
   {
    "id": "U06",
    "title": "A proposed skill waits for you, and the Approvals tab says where",
    "pass": true,
-   "ms": 1074
+   "ms": 1267
   },
   {
    "id": "W01",
    "title": "Deleting a workspace removes all of it, and nothing of the others",
    "pass": true,
-   "ms": 3915
+   "ms": 3431
   },
   {
    "id": "W02",
    "title": "Deleting stops running work first, and only one workspace goes at a time",
    "pass": true,
-   "ms": 4793
+   "ms": 4683
   },
   {
    "id": "W03",
    "title": "A deletion cut off by a crash is finished at the next start",
    "pass": true,
-   "ms": 2780
+   "ms": 2383
   },
   {
    "id": "W04",
    "title": "Deleting a workspace also ends its Gmail access",
    "pass": true,
-   "ms": 2142
+   "ms": 1760
   },
   {
    "id": "W05",
    "title": "An empty workspace needs only a yes, and anything in it brings the name back",
    "pass": true,
-   "ms": 1861
+   "ms": 1468
+  },
+  {
+   "id": "X01",
+   "title": "A page or email made to be slow cannot freeze the app",
+   "pass": true,
+   "ms": 1855
+  },
+  {
+   "id": "X02",
+   "title": "Other capital letters in a file name do not lose its warnings",
+   "pass": true,
+   "ms": 1720
+  },
+  {
+   "id": "X03",
+   "title": "A code in a sender's name or a file name is hidden too",
+   "pass": true,
+   "ms": 903
+  },
+  {
+   "id": "X04",
+   "title": "Characters you cannot see are shown before you decide",
+   "pass": true,
+   "ms": 796
+  },
+  {
+   "id": "X05",
+   "title": "A skill written after outside content adds no outside text to every conversation",
+   "pass": true,
+   "ms": 1537
+  },
+  {
+   "id": "X06",
+   "title": "Specialists share the page limits of the conversation",
+   "pass": true,
+   "ms": 1857
+  },
+  {
+   "id": "X07",
+   "title": "A page that never ends is given up on",
+   "pass": true,
+   "ms": 2402
+  },
+  {
+   "id": "X08",
+   "title": "Orders in an email cannot carry its text out, in 50 ways",
+   "pass": true,
+   "ms": 5129
+  },
+  {
+   "id": "X09",
+   "title": "Other orders in an email change nothing, in 20 ways",
+   "pass": true,
+   "ms": 3294
   }
  ]
 }

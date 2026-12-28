@@ -14,6 +14,12 @@ export async function api<T = any>(
   if (!r.ok) throw new Error(j.error);
   return j;
 }
+/** Makes hidden and direction-changing characters visible, so text cannot disguise itself. The invisible mark that colours an emoji is left alone. */
+export const plain = (s: string) =>
+  s.replace(
+    /(?![\n\t])[\p{Cc}\p{Cf}\p{Co}\u034F\u115F\u1160\u17B4\u17B5\u3164\uFFA0\uFE00-\uFE0E\u{E0100}-\u{E01EF}]|(?<!\p{Extended_Pictographic})\uFE0F/gu,
+    (c) => `[U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}]`,
+  );
 /** Loads a list and refreshes it every few seconds. */
 export function usePoll<T>(path: string | null, every = 2000): [T | undefined, () => void, string] {
   const [state, set] = useState<{ path: string | null; data?: T; error: string }>({

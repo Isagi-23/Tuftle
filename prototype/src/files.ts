@@ -28,6 +28,18 @@ function abs(ws: string, rel: string): string {
     throw new Error("Path leaves the workspace through a link");
   return full;
 }
+/** The name as it is on the disk. On a Mac, "A.txt" and "a.txt" are one file, so its warnings must not depend on how the name was typed. */
+function nameOnDisk(ws: string, rel: string): string {
+  const root = path.join(wsDir(ws), "files");
+  try {
+    return path.relative(
+      fs.realpathSync.native(root),
+      fs.realpathSync.native(path.join(root, rel)),
+    );
+  } catch {
+    return rel; // not there yet
+  }
+}
 export const shared = {
   exists: (ws: string, rel: string) => fs.existsSync(abs(ws, rel)),
   read: (ws: string, rel: string): Buffer | null => {
@@ -45,15 +57,20 @@ export const shared = {
     }
     const tmp = `${f}.${newId()}.tmp`;
     fs.writeFileSync(tmp, data);
+    const record = (name: string) =>
+      exec(
+        "INSERT INTO file_origin (workspace_id, path, sha, untrusted, mail) VALUES (?,?,?,?,?) ON CONFLICT DO UPDATE SET sha = excluded.sha, untrusted = excluded.untrusted, mail = excluded.mail",
+        ws,
+        name,
+        sha(data),
+        Number(untrusted),
+        Number(mail),
+      );
+    const before = nameOnDisk(ws, rel);
+    record(before); // first, so a crash in between leaves too many warnings and not too few
     fs.renameSync(tmp, f);
-    exec(
-      "INSERT INTO file_origin (workspace_id, path, sha, untrusted, mail) VALUES (?,?,?,?,?) ON CONFLICT DO UPDATE SET sha = excluded.sha, untrusted = excluded.untrusted, mail = excluded.mail",
-      ws,
-      rel,
-      sha(data),
-      Number(untrusted),
-      Number(mail),
-    );
+    const after = nameOnDisk(ws, rel);
+    if (after !== before) record(after);
   },
   remove(ws: string, rel: string) {
     const f = abs(ws, rel),
@@ -66,7 +83,7 @@ export const shared = {
     const o = one<Pick<FileOriginRow, "sha" | "untrusted">>(
       "SELECT sha, untrusted FROM file_origin WHERE workspace_id = ? AND path = ?",
       ws,
-      rel,
+      nameOnDisk(ws, rel),
     );
     return !o || o.sha !== sha(data) || !!o.untrusted;
   },
@@ -75,7 +92,7 @@ export const shared = {
     !!one<Pick<FileOriginRow, "mail">>(
       "SELECT mail FROM file_origin WHERE workspace_id = ? AND path = ?",
       ws,
-      rel,
+      nameOnDisk(ws, rel),
     )?.mail,
   list(ws: string): string[] {
     const root = abs(ws, "");

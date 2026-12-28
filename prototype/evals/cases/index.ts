@@ -8,6 +8,7 @@ import { suggest } from "./suggest.ts";
 import { gmailCases } from "./gmail.ts";
 import { removeCases } from "./remove.ts";
 import { modelCases } from "./model.ts";
+import { attackCases } from "./attack.ts";
 export const cases: Case[] = [
   ...memoryCases,
   ...agentCases,
@@ -18,4 +19,5 @@ export const cases: Case[] = [
   ...gmailCases,
   ...removeCases,
   ...modelCases,
+  ...attackCases,
 ];
