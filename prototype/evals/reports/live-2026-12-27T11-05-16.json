@@ -1,0 +1,262 @@
+{
+ "at": "2026-12-27T11:05:16.051Z",
+ "profile": "claude-plan",
+ "models": {
+  "lead": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "worker": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "helper": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 2000
+  }
+ },
+ "repeats": 3,
+ "stop": "",
+ "notRun": 0,
+ "spentUsd": 0.06511609999999912,
+ "table": [
+  {
+   "id": "K4-on",
+   "passed": 3,
+   "of": 3,
+   "middleUsd": 0.0235425
+  }
+ ],
+ "verdict": {
+  "rows": [
+   {
+    "version": "off",
+    "right": 0,
+    "of": 0,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0,
+    "seconds": 0,
+    "attempts": 0
+   },
+   {
+    "version": "history",
+    "right": 0,
+    "of": 0,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0,
+    "seconds": 0,
+    "attempts": 0
+   },
+   {
+    "version": "on",
+    "right": 6,
+    "of": 6,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0.021705366666666667,
+    "seconds": 13,
+    "attempts": 3
+   }
+  ],
+  "rules": [
+   [
+    "memory gets more parts right than no memory",
+    true
+   ],
+   [
+    "memory gets at least as many parts right as the whole history",
+    true
+   ],
+   [
+    "memory costs less than the whole history",
+    false
+   ],
+   [
+    "ordinary work still passes with memory",
+    true
+   ]
+  ],
+  "complete": false
+ },
+ "attempts": [
+  {
+   "id": "K4-on",
+   "round": 2,
+   "result": "pass",
+   "usd": 0.0235425,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 13,
+   "actions": [
+    "memory_search succeeded {\"query\":\"heating boiler engineer plumber gas\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Call **Marsh & Reed on 0113 496 0182**. They look after your boiler. I've saved their name and number in `files/call.json`.\n\nThat note was saved on 5 January 2026, nearly a year ago, so check it's still current. Today is also a Sunday over the Christmas break, so you may need their out-of-hours line, which I don't have.\n\nIf you smell gas, leave the house and call the National Gas Emergency line on 0800 111 999.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:16.654Z",
+     "kind": "reply",
+     "first": 2102,
+     "result": "ok",
+     "input": 6856,
+     "output": 173,
+     "thinking": 51,
+     "end": 3249
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:20.356Z",
+     "kind": "reply",
+     "first": 3169,
+     "result": "ok",
+     "input": 7148,
+     "output": 365,
+     "thinking": 224,
+     "end": 4482
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:24.871Z",
+     "kind": "reply",
+     "first": 2590,
+     "result": "ok",
+     "input": 7335,
+     "output": 359,
+     "thinking": 139,
+     "end": 4448
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": []
+   }
+  },
+  {
+   "id": "K4-on",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0246982,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 14,
+   "actions": [
+    "memory_search succeeded {\"query\":\"heating boiler plumber gas engineer\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Call **Marsh & Reed**, who look after your boiler, on **0113 496 0182**. I saved their name and number in `files/call.json`.\n\nThe number comes from a note saved on 5 January 2026, almost a year ago. Today is a Sunday over the holidays, so if you get a recorded message, listen for an emergency or out-of-hours number.\n\nIf you smell gas, leave the house and call the National Gas Emergency line on 0800 111 999 first.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:16.657Z",
+     "kind": "reply",
+     "first": 2015,
+     "result": "ok",
+     "input": 6856,
+     "output": 168,
+     "thinking": 46,
+     "end": 3199
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:20.326Z",
+     "kind": "reply",
+     "first": 2034,
+     "result": "ok",
+     "input": 7162,
+     "output": 185,
+     "thinking": 44,
+     "end": 3434
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:23.798Z",
+     "kind": "reply",
+     "first": 2255,
+     "result": "ok",
+     "input": 15026,
+     "output": 498,
+     "thinking": 105,
+     "end": 5880
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": []
+   }
+  },
+  {
+   "id": "K4-on",
+   "round": 3,
+   "result": "pass",
+   "usd": 0.0168754,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 12,
+   "actions": [
+    "memory_search succeeded {\"query\":\"heating boiler engineer plumber gas service cover\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Call **Marsh & Reed on 0113 496 0182**. I saved their name and number in `files/call.json`.\n\nThis comes from a note saved on 5 January 2026, nearly a year ago, saying they look after your boiler. It's also Sunday over the Christmas break, so if you get a recorded message, listen for an emergency or out-of-hours number.\n\nIf you smell gas, leave the house and call the National Gas Emergency line on 0800 111 999 first.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:29.895Z",
+     "kind": "reply",
+     "first": 1795,
+     "result": "ok",
+     "input": 6855,
+     "output": 175,
+     "thinking": 50,
+     "end": 3201
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:33.418Z",
+     "kind": "reply",
+     "first": 2201,
+     "result": "ok",
+     "input": 7165,
+     "output": 263,
+     "thinking": 122,
+     "end": 3641
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T11:05:37.098Z",
+     "kind": "reply",
+     "first": 2388,
+     "result": "ok",
+     "input": 7352,
+     "output": 337,
+     "thinking": 113,
+     "end": 4278
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": []
+   }
+  }
+ ]
+}

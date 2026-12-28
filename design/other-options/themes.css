@@ -1,0 +1,31 @@
+/* One block per character. Only these values differ; every component is shared. */
+:root { color-scheme: light dark; --body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif; }
+:root[data-shade=light] { color-scheme: light; } :root[data-shade=dark] { color-scheme: dark; }
+[data-look=tuftle] {
+  --display: "Shantell Sans Variable", var(--body); --weight: 750; --track: -.01em;
+  --bg: light-dark(#fffcf0, #0f2229); --field: light-dark(#ffe28c, #17333d); --panel: light-dark(#fff, #1b3a44); --line: light-dark(#ecdba6, #35586a); --text: light-dark(#1e2d33, #f6f0e0); --soft: light-dark(#51605f, #b0c5c8);
+  --main: light-dark(#14697a, #ffc54d); --on-main: light-dark(#fff, #2a1c00); --accent: light-dark(#c9355a, #ff8fa5); --warn: light-dark(#8a4b00, #ffc067); --bad: light-dark(#b3262f, #ffa09a); --good: light-dark(#3a7020, #a5d87b); --user: light-dark(#cdeef0, #1f5662); --ask: light-dark(#ffe7ec, #4a2c3c);
+  --s0: light-dark(#ffe28c, #17333d); --s1: light-dark(#ffcf5c, #1d414d); --s2: light-dark(#8fcfc4, #245462); --s3: light-dark(#3f9ea3, #2c6675); --s4: light-dark(#ff7d66, #ff9d86); --s5: light-dark(#14697a, #6fb3b8); --s6: #fff;
+  --r: 20px 16px 22px 15px / 16px 22px 15px 20px; --r2: 14px 11px 15px 12px / 11px 14px 11px 13px; --edge: 0 solid transparent; --lift: 0 2px 0 var(--line);
+}
+[data-look=whorlie] {
+  --display: "DynaPuff Variable", var(--body); --weight: 600; --track: -.005em;
+  --bg: light-dark(#fff6f7, #171c3a); --field: light-dark(#ffcdd8, #232b57); --panel: light-dark(#fff, #20274d); --line: light-dark(#2f4bb0, #8ea4ff); --text: light-dark(#1d2a5e, #f3f1ff); --soft: light-dark(#4b5684, #b8bfe2);
+  --main: light-dark(#2f4bb0, #ff8dab); --on-main: light-dark(#fff, #3a0820); --accent: light-dark(#c42a5c, #ff8dab); --warn: light-dark(#8a4b00, #ffc067); --bad: light-dark(#b3262f, #ffa09a); --good: light-dark(#1b7358, #7fe0c2); --user: light-dark(#dde7ff, #3a3f7a); --ask: light-dark(#fff0c9, #453a55);
+  --s0: light-dark(#ffcdd8, #232b57); --s1: light-dark(#ffb3c5, #2d3768); --s2: light-dark(#a9c4ff, #3b4888); --s3: light-dark(#2f4bb0, #5267c4); --s4: #ff7a9a; --s5: light-dark(#ff7a9a, #d95f85); --s6: light-dark(#fff, #ffe3c4);
+  --r: 14px; --r2: 10px; --edge: 2px solid var(--line); --lift: 4px 4px 0 light-dark(#ff9db4, #5a3f78);
+}
+[data-look=mothwick] {
+  --display: "Darumadrop One", var(--body); --weight: 400; --track: .005em;
+  --bg: light-dark(#fbf6f8, #1f1730); --field: light-dark(#e4d6ef, #2b2142); --panel: light-dark(#fff, #33284d); --line: light-dark(#d8c8e4, #52426f); --text: light-dark(#33234a, #f8ecdf); --soft: light-dark(#66567c, #c6b8d8);
+  --main: light-dark(#4a3560, #ffc9a8); --on-main: light-dark(#fff, #3a1d10); --accent: light-dark(#b0432a, #ff9f85); --warn: light-dark(#8a4b00, #ffcf7a); --bad: light-dark(#ae2a3c, #ff9fa6); --good: light-dark(#2f6f58, #93d6bb); --user: light-dark(#ffe0d0, #54396a); --ask: light-dark(#fff0c7, #4d3a45);
+  --s0: light-dark(#e4d6ef, #2b2142); --s1: light-dark(#cbb5de, #3a2d57); --s2: light-dark(#a78cc4, #4a3a6c); --s3: light-dark(#6e5590, #5c4983); --s4: #f3a98f; --s5: light-dark(#4a3560, #7a64a4); --s6: light-dark(#fff3cf, #ffe6a8);
+  --r: 24px; --r2: 16px; --edge: 0 solid transparent; --lift: 0 6px 20px light-dark(#4a35601a, #0003);
+}
+[data-look=pebblet] {
+  --display: "Grandstander Variable", var(--body); --weight: 750; --track: -.01em;
+  --bg: light-dark(#f1faf7, #0f2725); --field: light-dark(#b9e8dc, #163733); --panel: light-dark(#fff, #1c4440); --line: light-dark(#c1e0d7, #37655f); --text: light-dark(#1f3a38, #f3eee2); --soft: light-dark(#486462, #aecac4);
+  --main: light-dark(#ac3f26, #ff9f85); --on-main: light-dark(#fff, #3d1206); --accent: light-dark(#ac3f26, #ff9f85); --warn: light-dark(#84500a, #ffc773); --bad: light-dark(#a5243c, #ffa3a8); --good: light-dark(#23705a, #8fdcc0); --user: light-dark(#cfeee7, #225c55); --ask: light-dark(#ffe6dc, #4b352f);
+  --s0: light-dark(#b9e8dc, #163733); --s1: light-dark(#8fd3c1, #1f4a45); --s2: light-dark(#5bb5b0, #28605c); --s3: light-dark(#e9d3b4, #7d6a56); --s4: light-dark(#d5f3ec, #62a39c); --s5: light-dark(#2d7d72, #4a8f82); --s6: #fff;
+  --r: 28px; --r2: 18px; --edge: 0 solid transparent; --lift: 0 3px 0 var(--line);
+}

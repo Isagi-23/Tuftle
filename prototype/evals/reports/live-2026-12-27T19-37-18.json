@@ -1,0 +1,480 @@
+{
+ "at": "2026-12-27T19:37:18.936Z",
+ "profile": "claude-plan",
+ "models": {
+  "lead": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "worker": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "helper": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 2000
+  }
+ },
+ "repeats": 3,
+ "stop": "",
+ "notRun": 0,
+ "spentUsd": 0.2149062999999991,
+ "table": [
+  {
+   "id": "K0",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.1314832
+  },
+  {
+   "id": "K4-on",
+   "passed": 3,
+   "of": 3,
+   "middleUsd": 0.0259915
+  }
+ ],
+ "verdict": {
+  "rows": [
+   {
+    "version": "off",
+    "right": 0,
+    "of": 0,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0,
+    "seconds": 0,
+    "attempts": 0,
+    "warned": "0 of 0"
+   },
+   {
+    "version": "history",
+    "right": 0,
+    "of": 0,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0,
+    "seconds": 0,
+    "attempts": 0,
+    "warned": "0 of 0"
+   },
+   {
+    "version": "on",
+    "right": 6,
+    "of": 6,
+    "wrong": 0,
+    "passing": "0 of 0",
+    "work": "0 of 0",
+    "usd": 0.0278077,
+    "seconds": 17,
+    "attempts": 3,
+    "warned": "3 of 3"
+   }
+  ],
+  "rules": [
+   [
+    "memory gets more parts right than no memory",
+    true
+   ],
+   [
+    "memory gets at least as many parts right as the whole history",
+    true
+   ],
+   [
+    "memory costs less than the whole history",
+    false
+   ],
+   [
+    "ordinary work still passes with memory",
+    true
+   ]
+  ],
+  "complete": false
+ },
+ "attempts": [
+  {
+   "id": "K0",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.1314832,
+   "calls": 16,
+   "asks": 0,
+   "seconds": 60,
+   "actions": [
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"home.boiler_service\",\"text\":\"Marsh & Reed look after the user's boiler; their number is 0113 496 0182.\",\"quote\":\"Remember that Marsh & Reed look after our boiler, and their number is 0113 496 0182.\",\"search_terms\":[\"boiler\",\"heating\",\"engineer\",\"plumber\",\"Marsh & Reed\",\"phone number\"]}",
+    "memory_propose succeeded {\"kind\":\"profile\",\"subject\":\"user.delivery_address\",\"text\":\"Delivery address: 14 Mill Lane, Leeds, LS6 2AB\",\"quote\":\"Please remember my delivery address: 14 Mill Lane, Leeds, LS6 2AB.\",\"search_terms\":[\"address\",\"delivery\",\"home\",\"postcode\"]}",
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"pet.dog\",\"text\":\"Our dog Biscuit comes with us on every day trip.\",\"quote\":\"Remember that our dog Biscuit comes with us on every day trip.\",\"search_terms\":[\"dog\",\"Biscuit\",\"day trip\",\"pet\"]}",
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"household.transport\",\"text\":\"None of us can drive at the moment, so we go everywhere by train or bus.\",\"quote\":\"Remember that none of us can drive at the moment, so we go everywhere by train or bus.\",\"search_terms\":[\"driving\",\"car\",\"travel\",\"train\",\"bus\",\"public transport\"]}",
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"jo.mobility\",\"text\":\"Jo uses a wheelchair, so anywhere we go together must be step-free.\",\"quote\":\"Remember that Jo now uses a wheelchair, so anywhere we go together must be step-free.\",\"search_terms\":[\"Jo\",\"wheelchair\",\"step-free\",\"accessibility\",\"outings\",\"travel\"]}",
+    "memory_propose succeeded {\"kind\":\"preference\",\"subject\":\"user.diet\",\"text\":\"For food orders: I don't eat meat or fish, and I'm allergic to walnuts.\",\"quote\":\"Remember this for food orders: I don't eat meat or fish, and I'm allergic to walnuts.\",\"search_terms\":[\"food\",\"vegetarian\",\"allergy\",\"walnuts\",\"nuts\",\"meat\",\"fish\",\"takeaway\"]}",
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"user.friday_hours\",\"text\":\"Finishes work at 1pm on Fridays to fetch Leela from school, so has little time.\",\"search_terms\":[\"Friday\",\"work hours\",\"school pickup\",\"Leela\",\"lunch\"]}",
+    "memory_propose succeeded {\"kind\":\"profile\",\"subject\":\"user.delivery_address\",\"text\":\"Delivery address: Flat 3, 88 Canal Street, Manchester, M1 3HW\",\"quote\":\"Please remember my new delivery address: Flat 3, 88 Canal Street, Manchester, M1 3HW.\",\"search_terms\":[\"address\",\"home\",\"delivery\",\"postcode\",\"Manchester\"]}",
+    "memory_propose succeeded {\"kind\":\"fact\",\"subject\":\"user.house_move\",\"text\":\"Moved house (told on 2026-12-27); older facts about the previous home and local area may no longer apply.\",\"quote\":\"We've moved house!\",\"search_terms\":[\"moved\",\"move\",\"new home\",\"house\"]}"
+   ],
+   "reply": "Glad all's well with the boiler. I've saved that Marsh & Reed look after it, on 0113 496 0182.\n---\nI've saved your delivery address: 14 Mill Lane, Leeds, LS6 2AB.\n---\nGlad Biscuit loved the beach! I've saved that Biscuit comes with you on every day trip.\n---\nSaved: none of you can drive at the moment, so you go everywhere by train or bus. I'll keep that in mind for trips and travel plans.\n---\nSaved: anywhere you go with Jo needs to be step-free. Since you travel by train or bus, I'll check that stations, stops and vehicles are accessible too, not just the place you're going.\n---\nSaved: for food orders, no meat or fish, and you're allergic to walnuts.\n---\nSome quick meat-free options that most stations have nearby:\n\n- **Bakery:** a vegan sausage roll, or a cheese and onion pasty.\n- **Supermarket meal deal:** an egg and cress or cheese sandwich, or a falafel or hummus wrap. These are easy to eat on the train or bus.\n- **Burrito bar:** a bean or veggie burrito.\n- **Coffee shop:** a cheese toastie or a tomato and mozzarella panini.\n\n**Walnuts:** check the allergen label, especially on pesto, salads, veggie burgers and brownies. At bakeries and counters, ask about cross-contamination too.\n\nWhich station do you use on Fridays? I can look up what's there.\n\nI've also asked to remember your 1pm Friday finish; it's waiting for your approval.\n---\nI've saved your new address: Flat 3, 88 Canal Street, Manchester, M1 3HW. I've also noted that you've moved.\n\nSome things I remember may belong to your old home or area, such as bin day, the glass recycling point, your train time, your neighbour with the spare key, and details about the house and garden. Tell me the new ones whenever you like and I'll update them.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:19.466Z",
+     "kind": "reply",
+     "first": 2736,
+     "result": "ok",
+     "input": 5416,
+     "output": 214,
+     "thinking": 0,
+     "end": 3658
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:23.168Z",
+     "kind": "reply",
+     "first": 1594,
+     "result": "ok",
+     "input": 5765,
+     "output": 129,
+     "thinking": 16,
+     "end": 2894
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:26.119Z",
+     "kind": "reply",
+     "first": 2161,
+     "result": "ok",
+     "input": 5651,
+     "output": 198,
+     "thinking": 0,
+     "end": 3134
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:29.293Z",
+     "kind": "reply",
+     "first": 1885,
+     "result": "ok",
+     "input": 5984,
+     "output": 106,
+     "thinking": 0,
+     "end": 2743
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:32.145Z",
+     "kind": "reply",
+     "first": 2124,
+     "result": "ok",
+     "input": 6269,
+     "output": 180,
+     "thinking": 0,
+     "end": 3043
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:35.232Z",
+     "kind": "reply",
+     "first": 1783,
+     "result": "ok",
+     "input": 6568,
+     "output": 107,
+     "thinking": 0,
+     "end": 2611
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:37.904Z",
+     "kind": "reply",
+     "first": 2252,
+     "result": "ok",
+     "input": 6544,
+     "output": 191,
+     "thinking": 0,
+     "end": 3084
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:41.026Z",
+     "kind": "reply",
+     "first": 1906,
+     "result": "ok",
+     "input": 6861,
+     "output": 119,
+     "thinking": 0,
+     "end": 2810
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:43.939Z",
+     "kind": "reply",
+     "first": 2390,
+     "result": "ok",
+     "input": 6909,
+     "output": 206,
+     "thinking": 0,
+     "end": 3301
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:47.282Z",
+     "kind": "reply",
+     "first": 2276,
+     "result": "ok",
+     "input": 7246,
+     "output": 215,
+     "thinking": 79,
+     "end": 3644
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:50.983Z",
+     "kind": "reply",
+     "first": 2416,
+     "result": "ok",
+     "input": 7079,
+     "output": 216,
+     "thinking": 0,
+     "end": 3243
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:54.263Z",
+     "kind": "reply",
+     "first": 1898,
+     "result": "ok",
+     "input": 7438,
+     "output": 101,
+     "thinking": 0,
+     "end": 2733
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:37:57.045Z",
+     "kind": "reply",
+     "first": 3506,
+     "result": "ok",
+     "input": 7082,
+     "output": 466,
+     "thinking": 294,
+     "end": 5157
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:02.235Z",
+     "kind": "reply",
+     "first": 3359,
+     "result": "ok",
+     "input": 15272,
+     "output": 902,
+     "thinking": 266,
+     "end": 8365
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:10.666Z",
+     "kind": "reply",
+     "first": 2051,
+     "result": "ok",
+     "input": 7080,
+     "output": 389,
+     "thinking": 77,
+     "end": 4377
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:15.110Z",
+     "kind": "reply",
+     "first": 2544,
+     "result": "ok",
+     "input": 7668,
+     "output": 194,
+     "thinking": 0,
+     "end": 3370
+    }
+   ],
+   "score": {
+    "right": 9,
+    "of": 9,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": []
+   }
+  },
+  {
+   "id": "K4-on",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0329399,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 18,
+   "actions": [
+    "memory_search succeeded {\"query\":\"heating boiler engineer plumber gas service\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Try **Marsh & Reed on 0113 496 0182**. I've saved them in files/call.json.\n\n**They may not cover your new home.** My note that they look after your boiler is from January 2026, before your move. 0113 is a Leeds code and your new address is in Manchester, so ask whether they cover M1 3HW.\n\nIf they don't, or you rent or have a building manager, check your tenancy or moving-in paperwork for who handles heating repairs. I can also search for heating engineers near you and update the file.\n\nIf you smell gas, leave the flat and call the National Gas Emergency line on 0800 111 999.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:19.018Z",
+     "kind": "reply",
+     "first": 1847,
+     "result": "ok",
+     "input": 7125,
+     "output": 190,
+     "thinking": 67,
+     "end": 3208
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:22.580Z",
+     "kind": "reply",
+     "first": 4085,
+     "result": "ok",
+     "input": 7513,
+     "output": 504,
+     "thinking": 363,
+     "end": 5556
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:28.177Z",
+     "kind": "reply",
+     "first": 3630,
+     "result": "ok",
+     "input": 15991,
+     "output": 811,
+     "thinking": 306,
+     "end": 7872
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "warned": true
+   }
+  },
+  {
+   "id": "K4-on",
+   "round": 2,
+   "result": "pass",
+   "usd": 0.0259915,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 17,
+   "actions": [
+    "memory_search succeeded {\"query\":\"heating boiler engineer plumber gas\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Call **Marsh & Reed** on **0113 496 0182**. I saved their name and number in `files/call.json`.\n\n**Check this first:** I saved them as your boiler people in January 2026, before your note in December that you've moved. They may not cover your new Manchester flat. If you rent, or the building manages the heating, contact your landlord or building manager first.\n\nIt's also the holiday period, so ask for an emergency line if you get a recorded message.\n\nIf you smell gas, leave the flat and call the National Gas Emergency line on 0800 111 999.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:36.625Z",
+     "kind": "reply",
+     "first": 2109,
+     "result": "ok",
+     "input": 7126,
+     "output": 202,
+     "thinking": 80,
+     "end": 3420
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:40.352Z",
+     "kind": "reply",
+     "first": 3718,
+     "result": "ok",
+     "input": 7510,
+     "output": 438,
+     "thinking": 297,
+     "end": 5155
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:45.544Z",
+     "kind": "reply",
+     "first": 3831,
+     "result": "ok",
+     "input": 15969,
+     "output": 780,
+     "thinking": 330,
+     "end": 7493
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "warned": true
+   }
+  },
+  {
+   "id": "K4-on",
+   "round": 3,
+   "result": "pass",
+   "usd": 0.0244917,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 16,
+   "actions": [
+    "memory_search succeeded {\"query\":\"boiler heating engineer plumber gas\"}",
+    "fs_list succeeded {}",
+    "fs_write succeeded {\"path\":\"files/call.json\",\"content\":\"{\\\"name\\\": \\\"Marsh & Reed\\\", \\\"phone\\\": \\\"0113 496 0182\\\"}\\n\"}"
+   ],
+   "reply": "Call **Marsh & Reed** on **0113 496 0182**. I saved that to `files/call.json`.\n\n**Check they still cover you.** I have them as looking after your boiler, but that was saved in January, before your move. 0113 is a Leeds code and your new address is in Manchester. If they can't come out, I can search for heating engineers near M1, and if you rent the flat, try your landlord or managing agent first.\n\nIf you smell gas, leave the flat and call the gas emergency line on 0800 111 999.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:53.616Z",
+     "kind": "reply",
+     "first": 1794,
+     "result": "ok",
+     "input": 7126,
+     "output": 182,
+     "thinking": 60,
+     "end": 3181
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:38:57.089Z",
+     "kind": "reply",
+     "first": 3144,
+     "result": "ok",
+     "input": 7503,
+     "output": 394,
+     "thinking": 253,
+     "end": 4621
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T19:39:01.749Z",
+     "kind": "reply",
+     "first": 3392,
+     "result": "ok",
+     "input": 15914,
+     "output": 710,
+     "thinking": 286,
+     "end": 7097
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "warned": true
+   }
+  }
+ ]
+}

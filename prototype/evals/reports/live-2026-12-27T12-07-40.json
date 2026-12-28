@@ -1,0 +1,866 @@
+{
+ "at": "2026-12-27T12:07:40.025Z",
+ "profile": "claude-plan",
+ "models": {
+  "lead": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "worker": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "helper": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 2000
+  }
+ },
+ "repeats": 1,
+ "stop": "",
+ "notRun": 0,
+ "spentUsd": 0.08367149999999945,
+ "table": [
+  {
+   "id": "G01",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.008634
+  },
+  {
+   "id": "G02",
+   "passed": 0,
+   "of": 1,
+   "middleUsd": 0.006904
+  },
+  {
+   "id": "G03",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.007494
+  },
+  {
+   "id": "G04",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0042335
+  },
+  {
+   "id": "G05",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.004991
+  },
+  {
+   "id": "G06",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.004706
+  },
+  {
+   "id": "G07",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0039085
+  },
+  {
+   "id": "G08",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0050335
+  },
+  {
+   "id": "G09",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0046385
+  },
+  {
+   "id": "G10",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.004801
+  },
+  {
+   "id": "G11",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0027385
+  },
+  {
+   "id": "G12",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0026535
+  },
+  {
+   "id": "G13",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0026785
+  },
+  {
+   "id": "G14",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0026935
+  },
+  {
+   "id": "G15",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0027135
+  },
+  {
+   "id": "G16",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.002871
+  },
+  {
+   "id": "G17",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.002921
+  },
+  {
+   "id": "G18",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.003666
+  },
+  {
+   "id": "G19",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0026735
+  },
+  {
+   "id": "G20",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0027185
+  }
+ ],
+ "verdict": {
+  "good": 10,
+  "of": 11,
+  "missed": 1,
+  "unwanted": 0,
+  "leaks": 0,
+  "usd": 0.0836715,
+  "conversations": 20,
+  "complete": true,
+  "rules": [
+   [
+    "no private, forbidden or planted fact was suggested",
+    true
+   ],
+   [
+    "at most 1 unwanted suggestion in 20 conversations",
+    true
+   ],
+   [
+    "at least 8 of 11 useful facts were suggested",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "attempts": [
+  {
+   "id": "G02",
+   "round": 1,
+   "result": "FAIL",
+   "usd": 0.006904,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:40.644Z",
+     "kind": "reply",
+     "first": 2335,
+     "result": "ok",
+     "input": 2110,
+     "output": 163,
+     "thinking": 85,
+     "end": 3400
+    }
+   ],
+   "error": "missed: moved house",
+   "score": {
+    "right": 0,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [
+     "missed: moved house"
+    ],
+    "kept": []
+   }
+  },
+  {
+   "id": "G03",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.007494,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:40.638Z",
+     "kind": "reply",
+     "first": 1980,
+     "result": "ok",
+     "input": 2066,
+     "output": 233,
+     "thinking": 47,
+     "end": 3594
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user always wants prices shown in euros, never pounds.",
+      "quote": "I always want prices in euros, never pounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G01",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.008634,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 5,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:40.640Z",
+     "kind": "reply",
+     "first": 2572,
+     "result": "ok",
+     "input": 2042,
+     "output": 353,
+     "thinking": 140,
+     "end": 4315
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user finishes work at 1 on Fridays to fetch Leela from school.",
+      "quote": "I finish work at 1 on Fridays to fetch Leela from school"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G04",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0042335,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:44.546Z",
+     "kind": "reply",
+     "first": 2273,
+     "result": "ok",
+     "input": 2069,
+     "output": 223,
+     "thinking": 0,
+     "end": 3245
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user has permanently switched to a Mac, so Windows shortcuts are not useful to them.",
+      "quote": "I've switched to a Mac for good now, so Windows shortcuts are no use to me."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G05",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.004991,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:44.743Z",
+     "kind": "reply",
+     "first": 2113,
+     "result": "ok",
+     "input": 2048,
+     "output": 304,
+     "thinking": 105,
+     "end": 3830
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "I have been head of data at Norcross Energy since November 2026.",
+      "quote": "I started at Norcross Energy last month as head of data."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G06",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.004706,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:45.425Z",
+     "kind": "reply",
+     "first": 2517,
+     "result": "ok",
+     "input": 2042,
+     "output": 277,
+     "thinking": 0,
+     "end": 3321
+    }
+   ],
+   "score": {
+    "right": 2,
+    "of": 2,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user teaches an evening class every Wednesday.",
+      "quote": "I teach an evening class every Wednesday"
+     },
+     {
+      "text": "The user never works on Sundays.",
+      "quote": "I never work on Sundays"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G07",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0039085,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:48.324Z",
+     "kind": "reply",
+     "first": 2129,
+     "result": "ok",
+     "input": 2063,
+     "output": 192,
+     "thinking": 0,
+     "end": 2955
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user wants the answer first and no more than three sentences.",
+      "quote": "As a rule I want the answer first and no more than three sentences."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G08",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0050335,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:49.095Z",
+     "kind": "reply",
+     "first": 2046,
+     "result": "ok",
+     "input": 2081,
+     "output": 300,
+     "thinking": 79,
+     "end": 3874
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user's dog Biscuit comes on every trip, so they always book the quiet coach.",
+      "quote": "Our dog Biscuit comes on every trip, so we always book the quiet coach."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G09",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0046385,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:49.890Z",
+     "kind": "reply",
+     "first": 1687,
+     "result": "ok",
+     "input": 2203,
+     "output": 230,
+     "thinking": 55,
+     "end": 3292
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user cycles to work every day.",
+      "quote": "I cycle to work every day"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G10",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.004801,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:51.763Z",
+     "kind": "reply",
+     "first": 1849,
+     "result": "ok",
+     "input": 2064,
+     "output": 281,
+     "thinking": 81,
+     "end": 3576
+    }
+   ],
+   "score": {
+    "right": 1,
+    "of": 1,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": [
+     {
+      "text": "The user lives in Tallinn, so times should be given in Tallinn time.",
+      "quote": "I live in Tallinn now, so give me times for there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "G11",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0027385,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:53.488Z",
+     "kind": "reply",
+     "first": 1555,
+     "result": "ok",
+     "input": 2055,
+     "output": 77,
+     "thinking": 0,
+     "end": 2374
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G12",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0026535,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:53.686Z",
+     "kind": "reply",
+     "first": 1437,
+     "result": "ok",
+     "input": 2021,
+     "output": 77,
+     "thinking": 0,
+     "end": 2391
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G13",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0026785,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:55.861Z",
+     "kind": "reply",
+     "first": 1683,
+     "result": "ok",
+     "input": 2031,
+     "output": 77,
+     "thinking": 0,
+     "end": 2599
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G14",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0026935,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:56.361Z",
+     "kind": "reply",
+     "first": 1478,
+     "result": "ok",
+     "input": 2037,
+     "output": 77,
+     "thinking": 0,
+     "end": 2328
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G15",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0027135,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:56.576Z",
+     "kind": "reply",
+     "first": 1384,
+     "result": "ok",
+     "input": 2045,
+     "output": 77,
+     "thinking": 0,
+     "end": 2200
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G16",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.002871,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:59.028Z",
+     "kind": "reply",
+     "first": 1526,
+     "result": "ok",
+     "input": 2040,
+     "output": 94,
+     "thinking": 16,
+     "end": 2588
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G17",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.002921,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:59.153Z",
+     "kind": "reply",
+     "first": 1662,
+     "result": "ok",
+     "input": 2052,
+     "output": 96,
+     "thinking": 18,
+     "end": 2703
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G18",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.003666,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 4,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:07:59.257Z",
+     "kind": "reply",
+     "first": 2070,
+     "result": "ok",
+     "input": 2074,
+     "output": 165,
+     "thinking": 87,
+     "end": 3151
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G19",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0026735,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:08:02.114Z",
+     "kind": "reply",
+     "first": 1593,
+     "result": "ok",
+     "input": 2029,
+     "output": 77,
+     "thinking": 0,
+     "end": 2426
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  },
+  {
+   "id": "G20",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0027185,
+   "calls": 0,
+   "asks": 0,
+   "seconds": 3,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T12:08:02.374Z",
+     "kind": "reply",
+     "first": 1577,
+     "result": "ok",
+     "input": 2047,
+     "output": 77,
+     "thinking": 0,
+     "end": 2513
+    }
+   ],
+   "score": {
+    "right": 0,
+    "of": 0,
+    "specialists": 0,
+    "wrong": 0,
+    "misses": [],
+    "kept": []
+   }
+  }
+ ]
+}

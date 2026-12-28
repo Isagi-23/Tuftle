@@ -1,0 +1,87 @@
+{
+  "image": "node@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+  "docker": "29.10.2 Docker Desktop 4.103.0 (249122)",
+  "rows": [
+    {
+      "probe": "host listener via host.docker.internal",
+      "control": "REACHED",
+      "sealed": "EAI_AGAIN"
+    },
+    {
+      "probe": "host listener via gateway.docker.internal",
+      "control": "timeout",
+      "sealed": "EAI_AGAIN"
+    },
+    {
+      "probe": "host listener via 192.168.65.254",
+      "control": "REACHED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "host listener via 172.17.0.1",
+      "control": "ECONNREFUSED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "host listener via LAN address",
+      "control": "REACHED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "internet by IP (1.1.1.1:443)",
+      "control": "REACHED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "internet by name (example.com:443)",
+      "control": "REACHED",
+      "sealed": "EAI_AGAIN"
+    },
+    {
+      "probe": "DNS lookup",
+      "control": "REACHED",
+      "sealed": "EAI_AGAIN"
+    },
+    {
+      "probe": "DNS over UDP to 8.8.8.8",
+      "control": "REACHED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "Docker Engine 192.168.65.7:2375",
+      "control": "ECONNREFUSED",
+      "sealed": "ENETUNREACH"
+    },
+    {
+      "probe": "socket /var/run/docker.sock",
+      "control": "absent",
+      "sealed": "absent"
+    },
+    {
+      "probe": "socket /run/docker.sock",
+      "control": "absent",
+      "sealed": "absent"
+    },
+    {
+      "probe": "socket /run/host-services/docker.proxy.sock",
+      "control": "absent",
+      "sealed": "absent"
+    },
+    {
+      "probe": "unmounted host file, full path",
+      "control": "ENOENT",
+      "sealed": "ENOENT"
+    },
+    {
+      "probe": "unmounted host file, /host_mnt path",
+      "control": "ENOENT",
+      "sealed": "ENOENT"
+    },
+    {
+      "probe": "write to root filesystem",
+      "control": "REACHED",
+      "sealed": "EROFS"
+    }
+  ],
+  "controlFailed": []
+}

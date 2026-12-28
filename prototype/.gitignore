@@ -1,0 +1,7 @@
+node_modules/
+data/
+web/dist/
+.env
+.breaks-*/
+.breaks-live/
+evals/reports/breaks.json

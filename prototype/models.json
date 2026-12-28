@@ -1,0 +1,60 @@
+{
+  "_comment": "Prices are USD per million tokens, checked 2026-12-26 (Gemini 2026-12-27; from 2027-01-12 Google also charges for cache writes, so check Gemini again then). Change 'profile' to switch provider; it applies from the next run.",
+  "profile": "claude-plan",
+  "profiles": {
+    "claude": {
+      "lead": { "provider": "anthropic", "model": "claude-opus-5-6", "maxOutput": 8000 },
+      "worker": { "provider": "anthropic", "model": "claude-sonnet-5-6", "maxOutput": 8000 },
+      "helper": { "provider": "anthropic", "model": "claude-haiku-5-5", "maxOutput": 2000 }
+    },
+    "openai": {
+      "lead": { "provider": "openai", "model": "gpt-6.2-sol", "maxOutput": 8000 },
+      "worker": { "provider": "openai", "model": "gpt-6.1-terra", "maxOutput": 8000 },
+      "helper": { "provider": "openai", "model": "gpt-6-luna", "maxOutput": 2000 }
+    },
+    "claude-plan": {
+      "lead": { "provider": "claude-plan", "model": "claude-sonnet-5-6", "maxOutput": 8000 },
+      "worker": { "provider": "claude-plan", "model": "claude-sonnet-5-6", "maxOutput": 8000 },
+      "helper": { "provider": "claude-plan", "model": "claude-sonnet-5-6", "maxOutput": 2000 }
+    },
+    "gemini": {
+      "lead": { "provider": "google", "model": "gemini-4-hydrogen", "maxOutput": 16000 },
+      "worker": { "provider": "google", "model": "gemini-4-hydrogen", "maxOutput": 16000 },
+      "helper": { "provider": "google", "model": "gemini-3.5-flash-lite", "maxOutput": 2000 }
+    }
+  },
+  "prices": {
+    "gemini-4-hydrogen": { "in": 1.5, "read": 0.075, "write": 1.875, "out": 7.5 },
+    "gemini-3.5-flash-lite": { "in": 0.3, "read": 0.03, "write": 0.3, "out": 2.5 },
+    "claude-opus-5-6": { "in": 4, "read": 0.2, "write": 5, "out": 20 },
+    "claude-sonnet-5-6": { "in": 2, "read": 0.1, "write": 2.5, "out": 10 },
+    "claude-haiku-5-5": {
+      "in": 0.1,
+      "read": 0.01,
+      "write": 0.125,
+      "out": 0.5,
+      "above": { "tokens": 100000, "inX": 5, "outX": 5 }
+    },
+    "gpt-6.2-sol": {
+      "in": 2,
+      "read": 0.1,
+      "write": 2.5,
+      "out": 10,
+      "above": { "tokens": 272000, "inX": 2, "outX": 1.5 }
+    },
+    "gpt-6.1-terra": {
+      "in": 1,
+      "read": 0.05,
+      "write": 1.25,
+      "out": 5,
+      "above": { "tokens": 272000, "inX": 2, "outX": 1.5 }
+    },
+    "gpt-6-luna": {
+      "in": 0.1,
+      "read": 0.01,
+      "write": 0.125,
+      "out": 0.5,
+      "above": { "tokens": 272000, "inX": 2, "outX": 1.5 }
+    }
+  }
+}

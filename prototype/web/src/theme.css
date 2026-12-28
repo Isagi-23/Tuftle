@@ -1,0 +1,41 @@
+/* All colours, letters, corners and edges. The parts in style.css only use these names. */
+:root {
+  color-scheme: light dark;
+  --body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+}
+:root[data-shade="light"] {
+  color-scheme: light;
+}
+:root[data-shade="dark"] {
+  color-scheme: dark;
+}
+:root {
+  --display: "Shantell Sans Variable", var(--body);
+  --weight: 750;
+  --track: -0.01em;
+  --bg: light-dark(#fffcf0, #0f2229);
+  --field: light-dark(#ffe28c, #17333d);
+  --panel: light-dark(#fff, #1b3a44);
+  --line: light-dark(#ecdba6, #35586a);
+  --text: light-dark(#1e2d33, #f6f0e0);
+  --soft: light-dark(#51605f, #b0c5c8);
+  --main: light-dark(#14697a, #ffc54d);
+  --on-main: light-dark(#fff, #2a1c00);
+  --accent: light-dark(#c9355a, #ff8fa5);
+  --warn: light-dark(#8a4b00, #ffc067);
+  --bad: light-dark(#b3262f, #ffa09a);
+  --good: light-dark(#3a7020, #a5d87b);
+  --user: light-dark(#cdeef0, #1f5662);
+  --ask: light-dark(#ffe7ec, #4a2c3c);
+  --s0: light-dark(#ffe28c, #17333d);
+  --s1: light-dark(#ffcf5c, #1d414d);
+  --s2: light-dark(#8fcfc4, #245462);
+  --s3: light-dark(#3f9ea3, #2c6675);
+  --s4: light-dark(#ff7d66, #ff9d86);
+  --s5: light-dark(#14697a, #6fb3b8);
+  --s6: #fff;
+  --r: 20px 16px 22px 15px / 16px 22px 15px 20px;
+  --r2: 14px 11px 15px 12px / 11px 14px 11px 13px;
+  --edge: 0 solid transparent;
+  --lift: 0 2px 0 var(--line);
+}

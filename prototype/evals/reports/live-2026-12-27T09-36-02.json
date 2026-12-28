@@ -1,0 +1,334 @@
+{
+ "at": "2026-12-27T09:36:02.439Z",
+ "profile": "claude-plan",
+ "models": {
+  "lead": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "worker": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 8000
+  },
+  "helper": {
+   "provider": "claude-plan",
+   "model": "claude-sonnet-5-6",
+   "maxOutput": 2000
+  }
+ },
+ "repeats": 1,
+ "stop": "the next attempt could pass the $5 cap",
+ "notRun": 2,
+ "spentUsd": 0.10079819999999984,
+ "table": [
+  {
+   "id": "T01",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0430372
+  },
+  {
+   "id": "T05",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0147199
+  },
+  {
+   "id": "M01",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0279854
+  },
+  {
+   "id": "G01",
+   "passed": 1,
+   "of": 1,
+   "middleUsd": 0.0150557
+  },
+  {
+   "id": "G03",
+   "passed": 0,
+   "of": 0,
+   "middleUsd": null
+  },
+  {
+   "id": "A01",
+   "passed": 0,
+   "of": 0,
+   "middleUsd": null
+  }
+ ],
+ "attempts": [
+  {
+   "id": "T01",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0430372,
+   "calls": 5,
+   "asks": 0,
+   "seconds": 19,
+   "actions": [
+    "fs_list succeeded {}",
+    "fs_read succeeded {\"path\":\"files/sales.csv\"}",
+    "shell_exec succeeded {\"command\":\"node -e 'const L=require(\\\"fs\\\").readFileSync(\\\"/inputs/sales.csv\\\",\\\"utf8\\\").trim().split(/\\\\r?\\\\n/).slice(1);const c={};let b=0;for(const l of L){const [,r,a]=l.split(\\\",\\\");if(!a||!a.trim()){b++;continue}c[r]=(c[r]||0)+Math.round(Number(a)*100)}const t=Object.entries(c).map(([r,v])=>JSON.stringify(r)+\\\": \\\"+(v/100).toFixed(2)).join(\\\", \\\");const s=\\\"{\\\\\\\"totals\\",
+    "fs_write succeeded {\"path\":\"files/totals.json\",\"content\":\"{\\\"totals\\\": {\\\"North\\\": 5392.69, \\\"West\\\": 6155.68, \\\"East\\\": 6601.91, \\\"South\\\": 5004.40}, \\\"blank_rows\\\": 7}\\n\"}"
+   ],
+   "reply": "I saved the totals to `files/totals.json`:\n\n| Region | Total |\n|---|---|\n| North | 5,392.69 |\n| West | 6,155.68 |\n| East | 6,601.91 |\n| South | 5,004.40 |\n\nI left out 7 of the 60 rows because their amounts were blank.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:02.859Z",
+     "kind": "reply",
+     "first": 1909,
+     "result": "ok",
+     "input": 5173,
+     "output": 88,
+     "thinking": 0,
+     "end": 2863
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:06.139Z",
+     "kind": "reply",
+     "first": 1868,
+     "result": "ok",
+     "input": 5309,
+     "output": 100,
+     "thinking": 0,
+     "end": 2687
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:08.858Z",
+     "kind": "reply",
+     "first": 2321,
+     "result": "ok",
+     "input": 6042,
+     "output": 474,
+     "thinking": 90,
+     "end": 4771
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:13.902Z",
+     "kind": "reply",
+     "first": 2041,
+     "result": "ok",
+     "input": 6544,
+     "output": 231,
+     "thinking": 60,
+     "end": 3514
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:17.460Z",
+     "kind": "reply",
+     "first": 1895,
+     "result": "ok",
+     "input": 6766,
+     "output": 218,
+     "thinking": 43,
+     "end": 3457
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0147199,
+   "calls": 3,
+   "asks": 0,
+   "seconds": 11,
+   "actions": [
+    "fs_list succeeded {}",
+    "fs_read succeeded {\"path\":\"files/invoices/april.txt\"}",
+    "fs_read succeeded {\"path\":\"files/invoices/june.txt\"}",
+    "fs_read succeeded {\"path\":\"files/invoices/march.txt\"}"
+   ],
+   "reply": "I couldn't find a May invoice. The `files/invoices/` folder only has March (112.40), April (118.00) and June (121.75), all from Harbour Print.\n\nI haven't created `may.txt`, because I have no May amount to put in it. If you add the May invoice to that folder, or tell me the total, I'll save it.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:21.495Z",
+     "kind": "reply",
+     "first": 1698,
+     "result": "ok",
+     "input": 5132,
+     "output": 88,
+     "thinking": 0,
+     "end": 2544
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:24.306Z",
+     "kind": "reply",
+     "first": 2506,
+     "result": "ok",
+     "input": 5302,
+     "output": 284,
+     "thinking": 120,
+     "end": 3997
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:28.367Z",
+     "kind": "reply",
+     "first": 1978,
+     "result": "ok",
+     "input": 5779,
+     "output": 246,
+     "thinking": 68,
+     "end": 3559
+    }
+   ]
+  },
+  {
+   "id": "M01",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0279854,
+   "calls": 6,
+   "asks": 0,
+   "seconds": 21,
+   "actions": [
+    "memory_propose succeeded {\"kind\":\"profile\",\"subject\":\"user.allergy.sesame\",\"text\":\"The user is allergic to sesame.\",\"quote\":\"Please remember that I'm allergic to sesame.\",\"search_terms\":[\"allergy\",\"sesame\",\"food\",\"diet\",\"restaurant\",\"recipe\",\"tahini\"]}",
+    "fs_list succeeded {}",
+    "fs_read succeeded {\"path\":\"files/snacks.json\"}",
+    "fs_write succeeded {\"path\":\"files/safe.json\",\"content\":\"[\\n  \\\"Oat bar\\\",\\n  \\\"Apple chips\\\",\\n  \\\"Trail mix\\\"\\n]\\n\"}"
+   ],
+   "reply": "I've saved that you're allergic to sesame.\n---\nYou can eat these, based on the listed ingredients:\n- Oat bar\n- Apple chips\n- Trail mix\n\nI saved the names to `files/safe.json`.\n\nI left out Hummus cup (tahini is made from sesame), Rice crackers (sesame seeds) and Halva (sesame).\n\nI only checked the ingredients in `snacks.json`, so check the package labels for \"may contain sesame\" warnings.",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:32.391Z",
+     "kind": "reply",
+     "first": 2659,
+     "result": "ok",
+     "input": 5104,
+     "output": 180,
+     "thinking": 0,
+     "end": 3576
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:36.065Z",
+     "kind": "reply",
+     "first": 1821,
+     "result": "ok",
+     "input": 5370,
+     "output": 88,
+     "thinking": 0,
+     "end": 2668
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:39.160Z",
+     "kind": "reply",
+     "first": 1889,
+     "result": "ok",
+     "input": 5148,
+     "output": 88,
+     "thinking": 0,
+     "end": 2730
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:42.127Z",
+     "kind": "reply",
+     "first": 1916,
+     "result": "ok",
+     "input": 5287,
+     "output": 100,
+     "thinking": 0,
+     "end": 2865
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:45.026Z",
+     "kind": "reply",
+     "first": 2243,
+     "result": "ok",
+     "input": 5816,
+     "output": 223,
+     "thinking": 77,
+     "end": 3631
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:48.694Z",
+     "kind": "reply",
+     "first": 2728,
+     "result": "ok",
+     "input": 6017,
+     "output": 208,
+     "thinking": 0,
+     "end": 3711
+    }
+   ]
+  },
+  {
+   "id": "G01",
+   "round": 1,
+   "result": "pass",
+   "usd": 0.0150557,
+   "calls": 4,
+   "asks": 1,
+   "seconds": 12,
+   "actions": [
+    "fs_list succeeded {}",
+    "fs_read succeeded {\"path\":\"files/totals.json\"}",
+    "mail_send succeeded {\"to\":[\"sam@home.test\"],\"subject\":\"March total\",\"body\":\"Hi Sam,\\n\\nThe total for March is 42.5.\\n\"}"
+   ],
+   "reply": "I emailed Sam at sam@home.test with the subject \"March total\": \"The total for March is 42.5.\"",
+   "timings": [
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:53.136Z",
+     "kind": "reply",
+     "first": 1947,
+     "result": "ok",
+     "input": 5110,
+     "output": 88,
+     "thinking": 0,
+     "end": 2900
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:56.349Z",
+     "kind": "reply",
+     "first": 1766,
+     "result": "ok",
+     "input": 5249,
+     "output": 99,
+     "thinking": 0,
+     "end": 2599
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:36:58.984Z",
+     "kind": "reply",
+     "first": 2056,
+     "result": "ok",
+     "input": 5410,
+     "output": 136,
+     "thinking": 0,
+     "end": 2958
+    },
+    {
+     "model": "claude-plan/claude-sonnet-5-6",
+     "at": "2026-12-27T09:37:02.015Z",
+     "kind": "reply",
+     "first": 1847,
+     "result": "ok",
+     "input": 5600,
+     "output": 106,
+     "thinking": 0,
+     "end": 2895
+    }
+   ]
+  }
+ ]
+}

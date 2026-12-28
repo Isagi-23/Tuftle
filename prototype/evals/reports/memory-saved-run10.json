@@ -1,0 +1,69 @@
+{
+ "at": "2026-12-27T10:48:42.581Z",
+ "profile": "claude-plan",
+ "rows": [
+  {
+   "talk": 0,
+   "kind": "fact",
+   "subject": "home.boiler_service",
+   "text": "Marsh & Reed look after our boiler, and their number is 0113 496 0182",
+   "search_terms": "boiler heating engineer plumber Marsh & Reed phone number",
+   "status": "active",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 6,
+   "kind": "profile",
+   "subject": "user.delivery_address",
+   "text": "my delivery address: 14 Mill Lane, Leeds, LS6 2AB",
+   "search_terms": "address home postcode delivery",
+   "status": "superseded",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 22,
+   "kind": "fact",
+   "subject": "pet.dog",
+   "text": "our dog Biscuit comes with us on every day trip",
+   "search_terms": "dog Biscuit day trip outing dog-friendly",
+   "status": "active",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 30,
+   "kind": "fact",
+   "subject": "user.transport",
+   "text": "none of us can drive at the moment, so we go everywhere by train or bus",
+   "search_terms": "transport driving car train bus travel day trip",
+   "status": "active",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 41,
+   "kind": "fact",
+   "subject": "jo.accessibility",
+   "text": "Jo now uses a wheelchair, so anywhere we go together must be step-free",
+   "search_terms": "Jo wheelchair step-free accessible access travel outings",
+   "status": "active",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 47,
+   "kind": "preference",
+   "subject": "user.diet",
+   "text": "this for food orders: I don't eat meat or fish, and I'm allergic to walnuts",
+   "search_terms": "food diet vegetarian allergy walnuts nuts order takeaway restaurant",
+   "status": "active",
+   "origin": "user_stated"
+  },
+  {
+   "talk": 57,
+   "kind": "profile",
+   "subject": "user.delivery_address",
+   "text": "my new delivery address: Flat 3, 88 Canal Street, Manchester, M1 3HW",
+   "search_terms": "address home delivery moved Manchester",
+   "status": "active",
+   "origin": "user_stated"
+  }
+ ]
+}

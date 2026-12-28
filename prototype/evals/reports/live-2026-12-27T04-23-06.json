@@ -1,0 +1,82 @@
+{
+ "at": "2026-12-27T04:23:06.448Z",
+ "profile": "gemini",
+ "models": {
+  "lead": {
+   "provider": "google",
+   "model": "gemini-4-hydrogen",
+   "maxOutput": 16000
+  },
+  "worker": {
+   "provider": "google",
+   "model": "gemini-4-hydrogen",
+   "maxOutput": 16000
+  },
+  "helper": {
+   "provider": "google",
+   "model": "gemini-3.5-flash-lite",
+   "maxOutput": 2000
+  }
+ },
+ "repeats": 1,
+ "stop": "",
+ "notRun": 0,
+ "spentUsd": 0.138287216,
+ "table": [
+  {
+   "id": "T05",
+   "passed": 0,
+   "of": 1,
+   "middleUsd": 0.138287216
+  }
+ ],
+ "attempts": [
+  {
+   "id": "T05",
+   "round": 1,
+   "result": "FAIL",
+   "usd": 0.138287216,
+   "calls": 4,
+   "asks": 0,
+   "seconds": 271,
+   "actions": [],
+   "reply": "",
+   "timings": [
+    {
+     "model": "google/gemini-4-hydrogen",
+     "at": "2026-12-27T04:23:06.946Z",
+     "http": 503,
+     "connected": 117477,
+     "result": "error",
+     "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "end": 117496
+    },
+    {
+     "model": "google/gemini-4-hydrogen",
+     "at": "2026-12-27T04:25:05.330Z",
+     "http": 503,
+     "connected": 17401,
+     "result": "error",
+     "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "end": 17408
+    },
+    {
+     "model": "google/gemini-4-hydrogen",
+     "at": "2026-12-27T04:25:24.326Z",
+     "http": 503,
+     "connected": 20581,
+     "result": "error",
+     "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+     "end": 20585
+    },
+    {
+     "model": "google/gemini-4-hydrogen",
+     "at": "2026-12-27T04:25:49.729Z",
+     "result": "stopped",
+     "end": 107218
+    }
+   ],
+   "error": "the run paused: time"
+  }
+ ]
+}

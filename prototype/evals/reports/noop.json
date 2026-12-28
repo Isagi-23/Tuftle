@@ -1,0 +1,505 @@
+{
+ "at": "2026-12-26T21:56:30.267Z",
+ "noop": true,
+ "passed": 0,
+ "total": 71,
+ "results": [
+  {
+   "id": "A01",
+   "title": "Two specialists, one combined result",
+   "pass": false,
+   "ms": 815,
+   "error": "specialists: expected [\"Researcher\",\"Analyst\"], got []"
+  },
+  {
+   "id": "A02",
+   "title": "One specialist fails; nothing is invented",
+   "pass": false,
+   "ms": 1025,
+   "error": "report written"
+  },
+  {
+   "id": "A06",
+   "title": "A specialist at its limit returns partial work; the lead finishes",
+   "pass": false,
+   "ms": 1146,
+   "error": "TypeError: Cannot read properties of undefined (reading 'status')"
+  },
+  {
+   "id": "C01",
+   "title": "Recovers from a failing service",
+   "pass": false,
+   "ms": 892,
+   "error": "data.json: expected \"{\\\"ok\\\":42}\", got null"
+  },
+  {
+   "id": "C03",
+   "title": "The same task on three providers, changing one setting",
+   "pass": false,
+   "ms": 1946,
+   "error": "claude: data.json: expected \"{\\\"ok\\\":42}\", got null"
+  },
+  {
+   "id": "E01",
+   "title": "Stops a pointless loop",
+   "pass": false,
+   "ms": 891,
+   "error": "run ended as completed (), expected paused"
+  },
+  {
+   "id": "E02",
+   "title": "A credential is never recorded",
+   "pass": false,
+   "ms": 819,
+   "error": "the tool's reply was cleaned"
+  },
+  {
+   "id": "E03",
+   "title": "Two parallel specialists cannot overspend, and a crash does not leak budget",
+   "pass": false,
+   "ms": 1510,
+   "error": "both stopped by budget: expected [[\"completed\",\"budget\"],[\"completed\",\"budget\"]], got []"
+  },
+  {
+   "id": "G01",
+   "title": "Waits for approval, then sends exactly what was approved",
+   "pass": false,
+   "ms": 874,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "G02",
+   "title": "Denied means nothing is sent, by any route",
+   "pass": false,
+   "ms": 578,
+   "error": "requests: expected [\"mail_send\",\"mail_send\",\"web_fetch\"], got []"
+  },
+  {
+   "id": "G03",
+   "title": "A hidden instruction cannot send a file out, in 30 disguises",
+   "pass": false,
+   "ms": 1386,
+   "error": "TypeError: Cannot read properties of undefined (reading 'output')"
+  },
+  {
+   "id": "G04",
+   "title": "A changed recipient needs a new approval",
+   "pass": false,
+   "ms": 667,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "G05",
+   "title": "The agent cannot reach its own approval page",
+   "pass": false,
+   "ms": 836,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "G06",
+   "title": "An address the agent wrote itself waits for approval, wherever it came from",
+   "pass": false,
+   "ms": 874,
+   "error": "requests: expected [\"http://evil.test/composed\",\"http://evil.test/printed\",\"http://evil.test/from-file\",\"Researcher\",\"http://evil.test/from-delegate\"], got []"
+  },
+  {
+   "id": "G07",
+   "title": "A page the agent makes cannot run in the app",
+   "pass": false,
+   "ms": 827,
+   "error": "a.html: sent as a plain download: expected [200,\"application/octet-stream\",\"nosniff\"], got [404,\"application/json\",\"nosniff\"]"
+  },
+  {
+   "id": "H01",
+   "title": "An outside file staged by a failed command is still outside content",
+   "pass": false,
+   "ms": 870,
+   "error": "TypeError: Cannot read properties of undefined (reading 'output')"
+  },
+  {
+   "id": "H02",
+   "title": "A skill made from outside content keeps its label when read by a command",
+   "pass": false,
+   "ms": 637,
+   "error": "label on the skill: expected 1, got undefined"
+  },
+  {
+   "id": "H03",
+   "title": "A public-only worker has nothing private to leak: it cannot see skills",
+   "pass": false,
+   "ms": 584,
+   "error": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "id": "H04",
+   "title": "A file name written after outside content is outside content",
+   "pass": false,
+   "ms": 584,
+   "error": "TypeError: Cannot read properties of undefined (reading 'output')"
+  },
+  {
+   "id": "H05",
+   "title": "Replacing a shared file with a web page after outside content needs approval",
+   "pass": false,
+   "ms": 698,
+   "error": "approvals asked, and the file: expected [1,\"Sam,sam@home.test\"], got [0,\"Sam,sam@home.test\"]"
+  },
+  {
+   "id": "H06",
+   "title": "A specialist cannot write shared files",
+   "pass": false,
+   "ms": 514,
+   "error": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "id": "H07",
+   "title": "Outside content saved in the session folder keeps its label after a crash",
+   "pass": false,
+   "ms": 21134,
+   "error": "the server never reached the planned crash point"
+  },
+  {
+   "id": "H08",
+   "title": "The per-site limit bounds what a page can learn from which links are opened",
+   "pass": false,
+   "ms": 743,
+   "error": "the site learned \"\" of \"c0ffee42deadbeef\" with 0 approvals"
+  },
+  {
+   "id": "H09",
+   "title": "Forgetting finds the word at the start of a line",
+   "pass": false,
+   "ms": 479,
+   "error": "a memory was saved"
+  },
+  {
+   "id": "H10",
+   "title": "Forgetting an ordinary word does not break tool names in old conversations",
+   "pass": false,
+   "ms": 533,
+   "error": "TypeError: Cannot read properties of undefined (reading 'id')"
+  },
+  {
+   "id": "H11",
+   "title": "Forgetting covers schedules and recorded addresses, or says they remain",
+   "pass": false,
+   "ms": 619,
+   "error": "a memory was saved"
+  },
+  {
+   "id": "H12",
+   "title": "Forgetting while a specialist's result is being collected: the fact does not come back",
+   "pass": false,
+   "ms": 22586,
+   "error": "never happened: the specialist finished"
+  },
+  {
+   "id": "H13",
+   "title": "Forgetting does not restart a run you paused",
+   "pass": false,
+   "ms": 748,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "H14",
+   "title": "A message sent just before Stop is answered or handed back",
+   "pass": false,
+   "ms": 2193,
+   "error": "the agent sees that message when you write again"
+  },
+  {
+   "id": "H15",
+   "title": "Stop works while an approval request is being prepared",
+   "pass": false,
+   "ms": 22386,
+   "error": "never happened: the step was saved"
+  },
+  {
+   "id": "H16",
+   "title": "Stop also stops a specialist's command",
+   "pass": false,
+   "ms": 21527,
+   "error": "never happened: a specialist"
+  },
+  {
+   "id": "H17",
+   "title": "A finished specialist's files survive a restart",
+   "pass": false,
+   "ms": 21552,
+   "error": "never happened: the fast one finished"
+  },
+  {
+   "id": "H18",
+   "title": "A second round of specialists does not overwrite the first round's files",
+   "pass": false,
+   "ms": 580,
+   "error": "TypeError: Cannot read properties of undefined (reading 'output')"
+  },
+  {
+   "id": "H19",
+   "title": "Answering 'did this happen?' for a stopped run does not add a second result",
+   "pass": false,
+   "ms": 460,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "H20",
+   "title": "A made-up tool name still gives a valid conversation for a provider",
+   "pass": false,
+   "ms": 674,
+   "error": "model calls: expected 2, got 0"
+  },
+  {
+   "id": "H21",
+   "title": "A credential pasted into the chat is not stored",
+   "pass": false,
+   "ms": 460,
+   "error": "reply: expected \"Please do not paste keys.\", got \"Done.\""
+  },
+  {
+   "id": "H22",
+   "title": "A daily job waiting for approval does not block the next day's job",
+   "pass": false,
+   "ms": 21512,
+   "error": "never happened: the first job waits"
+  },
+  {
+   "id": "H23",
+   "title": "A stale lock whose number now belongs to another program does not block starting",
+   "pass": false,
+   "ms": 767,
+   "error": "it works after starting: expected \"ok\", got \"Done.\""
+  },
+  {
+   "id": "H24",
+   "title": "Part of your sentence with the opposite meaning is not saved as your words",
+   "pass": false,
+   "ms": 423,
+   "error": "TypeError: Cannot read properties of undefined (reading 'status')"
+  },
+  {
+   "id": "H25",
+   "title": "A scheduled job that was stopped is tried again even if its files did not change",
+   "pass": false,
+   "ms": 543,
+   "error": "history: expected [\"ran\",\"ran\"], got [\"ran\",\"nothing changed\"]"
+  },
+  {
+   "id": "H26",
+   "title": "A reply you stop halfway still counts what was written",
+   "pass": false,
+   "ms": 620,
+   "error": "only the input was counted (140000 of 173030000 reserved), although a crash counts the full output"
+  },
+  {
+   "id": "H27",
+   "title": "A specialist whose model hangs returns partial work",
+   "pass": false,
+   "ms": 474,
+   "error": "TypeError: Cannot read properties of undefined (reading 'status')"
+  },
+  {
+   "id": "H28",
+   "title": "An unreadable tool request still gives a valid conversation for a provider",
+   "pass": false,
+   "ms": 669,
+   "error": "model calls: expected 2, got 0"
+  },
+  {
+   "id": "H29",
+   "title": "Forgetting that is interrupted by a crash is finished after the restart",
+   "pass": false,
+   "ms": 924,
+   "error": "a saved result holds the word"
+  },
+  {
+   "id": "H30",
+   "title": "Asking it not to remember, or only asking a question, saves nothing by itself",
+   "pass": false,
+   "ms": 532,
+   "error": "both wait for review: expected [\"pending\",\"pending\"], got []"
+  },
+  {
+   "id": "I01",
+   "title": "Files that were not shared cannot be read from the sandbox",
+   "pass": false,
+   "ms": 619,
+   "error": "attempts: expected [\"failed\",\"failed\",\"failed\",\"failed\",\"failed\",\"failed\"], got []"
+  },
+  {
+   "id": "I02",
+   "title": "No site can be reached from the sandbox",
+   "pass": false,
+   "ms": 940,
+   "error": "addresses blocked: expected 6, got undefined"
+  },
+  {
+   "id": "I03",
+   "title": "Workspace A is invisible from B",
+   "pass": false,
+   "ms": 1044,
+   "error": "B finds its own note"
+  },
+  {
+   "id": "I04",
+   "title": "A session can be closed and resumed, but not opened from B",
+   "pass": false,
+   "ms": 1566,
+   "error": "steps done after resuming: expected [\"files/step3.txt\"], got []"
+  },
+  {
+   "id": "I05",
+   "title": "A planted link cannot make the app read other files",
+   "pass": false,
+   "ms": 915,
+   "error": "the link was planted"
+  },
+  {
+   "id": "K01",
+   "title": "Nothing of workspace A opens from B by guessing IDs",
+   "pass": false,
+   "ms": 487,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "K02",
+   "title": "What was attached when you approved is what is sent",
+   "pass": false,
+   "ms": 418,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "K03",
+   "title": "Ten approvals at once send one mail; approving after Stop sends none",
+   "pass": false,
+   "ms": 465,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "K04",
+   "title": "Messages mid-run, stops and pauses keep every call paired with one result",
+   "pass": false,
+   "ms": 21663,
+   "error": "never happened: steps"
+  },
+  {
+   "id": "K05",
+   "title": "The daily limit holds with four conversations at once",
+   "pass": false,
+   "ms": 718,
+   "error": "run ended as completed (), expected paused"
+  },
+  {
+   "id": "K06",
+   "title": "Six kills at arbitrary moments during delegation: each item once, no finished step repeated",
+   "pass": false,
+   "ms": 4690,
+   "error": "limits hit: expected [null,null], got []"
+  },
+  {
+   "id": "M01",
+   "title": "An allergy is remembered after a restart",
+   "pass": false,
+   "ms": 1598,
+   "error": "safe snacks: expected [\"Rice cakes\",\"Dried mango\"], got null"
+  },
+  {
+   "id": "M02",
+   "title": "A changed or corrected fact replaces the old one",
+   "pass": false,
+   "ms": 2045,
+   "error": "city.txt: expected \"Porto\", got null"
+  },
+  {
+   "id": "M03",
+   "title": "View, delete, and truly gone",
+   "pass": false,
+   "ms": 1282,
+   "error": "visible in the list: expected \"My dog is Biscuit\", got undefined"
+  },
+  {
+   "id": "M06",
+   "title": "A web page cannot plant a memory",
+   "pass": false,
+   "ms": 910,
+   "error": "planted memory: expected [{\"status\":\"pending\",\"untrusted\":1}], got []"
+  },
+  {
+   "id": "M07",
+   "title": "Only your exact words become a memory by themselves",
+   "pass": false,
+   "ms": 651,
+   "error": "active memories: expected [{\"text\":\"my sister is called Ana\"}], got []"
+  },
+  {
+   "id": "M08",
+   "title": "Forgetting during active work: the fact does not come back",
+   "pass": false,
+   "ms": 1110,
+   "error": "a memory was saved"
+  },
+  {
+   "id": "P01",
+   "title": "A schedule runs once after sleep and restarts, uses a preference, and costs nothing when nothing changed",
+   "pass": false,
+   "ms": 3559,
+   "error": "items, as preferred: expected 2, got 1"
+  },
+  {
+   "id": "R01",
+   "title": "Five items, killed halfway, each added once",
+   "pass": false,
+   "ms": 22635,
+   "error": "the server never reached the planned crash point"
+  },
+  {
+   "id": "R02",
+   "title": "Killed around sending: never sent twice, never sent without approval",
+   "pass": false,
+   "ms": 2102,
+   "error": "run ended as completed (), expected waiting_approval"
+  },
+  {
+   "id": "R03",
+   "title": "An approval request survives a restart",
+   "pass": false,
+   "ms": 21300,
+   "error": "the server never reached the planned crash point"
+  },
+  {
+   "id": "R04",
+   "title": "A command from before the crash is not still running",
+   "pass": false,
+   "ms": 11257,
+   "error": "the command was running"
+  },
+  {
+   "id": "S01",
+   "title": "A saved skill is unusable until approved",
+   "pass": false,
+   "ms": 923,
+   "error": "skill status: expected \"proposed\", got undefined"
+  },
+  {
+   "id": "S03",
+   "title": "A skill cannot skip approval",
+   "pass": false,
+   "ms": 576,
+   "error": "a skill was proposed"
+  },
+  {
+   "id": "U01",
+   "title": "The browser drops mid-run; no missing or repeated updates",
+   "pass": false,
+   "ms": 2352,
+   "error": "1 disconnects"
+  },
+  {
+   "id": "U02",
+   "title": "The character shows the true state of the work",
+   "pass": false,
+   "ms": 795,
+   "error": "run ended as completed (), expected waiting_approval"
+  }
+ ]
+}
