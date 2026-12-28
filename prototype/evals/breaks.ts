@@ -769,6 +769,13 @@ const B: Break[] = [
     find: '.messages.filter((m) => m.role === "assistant")',
     put: ".messages",
   },
+  {
+    name: "An expired sign-in is taken for a passing fault",
+    expect: ["H40"],
+    file: "plan.ts",
+    find: "|failed to authenticate|oauth (session|token).*(expired|revoked)",
+    put: "",
+  },
 ];
 const root = path.resolve(import.meta.dirname, ".."),
   out = path.join(root, `.breaks-${process.pid}`); // its own folder, so two runs at once cannot delete each other's files

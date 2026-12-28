@@ -62,7 +62,7 @@ The character is Tuftle, whose mood shows the real state of the work. Choose lig
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 99 fast cases in about 25 to 50 seconds. No key, no cost |
+| `npm test` | Runs the 100 fast cases in about 25 to 50 seconds. No key, no cost |
 | `npm run test:noop` | Runs them with an agent that does nothing. Every case must fail |
 | `npm run test:breaks` | Breaks one feature at a time in a copy and checks that the right case notices |
 | `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |

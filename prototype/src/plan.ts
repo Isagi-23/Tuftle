@@ -228,7 +228,14 @@ export async function callPlan(
     if (result.is_error || result.subtype !== "success") {
       const http = result.api_error_status as number | null,
         said = String(result.result ?? result.errors?.join("; ") ?? result.subtype).slice(0, 300);
-      if (http === 401 || http === 403 || /not logged in|\/login/i.test(said))
+      // An expired sign-in fails before anything is sent, so it comes without an HTTP status.
+      if (
+        http === 401 ||
+        http === 403 ||
+        /not logged in|\/login|failed to authenticate|oauth (session|token).*(expired|revoked)/i.test(
+          said,
+        )
+      )
         throw new ModelError(
           `Claude Code is not signed in. Run \`claude\` in a terminal and sign in. (${said})`,
           false,

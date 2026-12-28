@@ -6,9 +6,9 @@
 
 | Check | Result |
 |---|---|
-| Fast cases | 99 of 99, about 25 to 50 seconds. W01 to W05 cover deleting a workspace. J01 to J10 cover read-only Gmail, against a pretend one, and that the real one stays off. U03 and U04 cover practice email labels and what Tuftle is told about itself. U05 and U06 check that a memory or a skill waiting for a yes is explained on the page. H33 to H38 cover memory suggestions. H31 checks that one agent is the default, and H32 that memories show their dates, and H39 that a changed fact, such as an address after a move, is marked as changed. The first 70 passed three runs in a row; U02, added with the redesign, checks that the character shows the true state |
-| Do-nothing agent | Fails all 99 |
-| Features broken on purpose | 102, each noticed by its matching case |
+| Fast cases | 100 of 100, about 25 to 50 seconds. W01 to W05 cover deleting a workspace. J01 to J10 cover read-only Gmail, against a pretend one, and that the real one stays off. U03 and U04 cover practice email labels and what Tuftle is told about itself. U05 and U06 check that a memory or a skill waiting for a yes is explained on the page. H33 to H38 cover memory suggestions. H31 checks that one agent is the default, and H32 that memories show their dates, and H39 that a changed fact, such as an address after a move, is marked as changed. H40 checks that an expired Claude sign-in stops at once, costs nothing and says to sign in. The first 70 passed three runs in a row; U02, added with the redesign, checks that the character shows the true state |
+| Do-nothing agent | Fails all 100 |
+| Features broken on purpose | 103, each noticed by its matching case |
 | Live tests | Six cases, run with a real model: see BENCHMARK.md. Their graders pass a correct scripted model and fail a wrong one and a do-nothing one; the $5 cap held against expensive replies |
 | Sandbox probe | 16 attempts to reach this computer or the internet; none succeeded |
 

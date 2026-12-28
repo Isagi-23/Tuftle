@@ -1424,4 +1424,70 @@ export const foundCases: Case[] = [
       );
     },
   },
+  {
+    id: "H40",
+    title: "An expired Claude sign-in stops at once, costs nothing and says to sign in",
+    model: () => ({ text: "wrong model" }),
+    async run(w) {
+      // A pretend Claude Code, first on the PATH. The error is word for word what the real one said.
+      const bin = path.join(w.dir, "bin"),
+        said = "Failed to authenticate: OAuth session expired and could not be refreshed",
+        line = (o: object) => `echo '${JSON.stringify(o)}'`;
+      fs.mkdirSync(bin);
+      fs.writeFileSync(
+        path.join(bin, "claude"),
+        [
+          "#!/bin/sh",
+          "cat > /dev/null",
+          `echo call >> '${bin}/calls'`,
+          line({
+            type: "system",
+            subtype: "init",
+            apiKeySource: "none",
+            tools: [],
+            mcp_servers: [],
+          }),
+          `if [ -f '${bin}/signed-in' ]; then`,
+          line({
+            type: "result",
+            subtype: "success",
+            is_error: false,
+            structured_output: { text: "Hello again.", calls: [] },
+            modelUsage: { x: { inputTokens: 10, outputTokens: 5 } },
+          }),
+          "exit 0; fi",
+          line({ type: "result", subtype: "success", is_error: true, result: said }),
+          "exit 1",
+        ].join("\n"),
+        { mode: 0o755 },
+      );
+      const m = w.models(),
+        plan = { provider: "claude-plan", model: "scripted", maxOutput: 2000 };
+      fs.writeFileSync(
+        path.join(w.dir, "models.json"),
+        JSON.stringify({
+          ...m,
+          profiles: { ...m.profiles, plan: { lead: plan, worker: plan, helper: plan } },
+        }),
+      );
+      await w.restart({ PA_PROFILE: "plan", PATH: `${bin}:${process.env.PATH}` });
+      const run = await w.until(await w.send(await w.session(), "Hello"), "paused");
+      equal(run.status_reason, "model_error", "why it paused");
+      equal(fs.readFileSync(path.join(bin, "calls"), "utf8"), "call\n", "calls to Claude Code");
+      equal(
+        w.rows("SELECT actual_nano FROM spend").map((s) => s.actual_nano),
+        [0],
+        "spending counted",
+      );
+      const told = w.row(
+        "SELECT payload_json FROM event WHERE run_id = ? AND payload_json LIKE '%run_parked%'",
+        run.id,
+      )!.payload_json as string;
+      check(told.includes("Claude Code is not signed in"), "it says to sign in: " + told);
+      fs.writeFileSync(path.join(bin, "signed-in"), "");
+      const s = await w.session();
+      await w.ask(s, "Hello");
+      equal(w.reply(s), "Hello again.", "the reply after signing in, without a restart");
+    },
+  },
 ];
